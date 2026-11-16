@@ -1,0 +1,68 @@
+/* ================================================================
+   THEME SWITCH + LIGHT THEME FINE-TUNING
+   theme-light.gen.css (generated) recolours every rule for light mode;
+   this file holds the toggle, the ink transition and hand-tuned fixes.
+   ================================================================ */
+
+/* ---- toggle ---- */
+nav ul { margin-left: auto; }
+.theme-toggle {
+    display: inline-grid; place-items: center; flex-shrink: 0;
+    width: 44px; height: 44px; margin-left: 34px; padding: 0;
+    border-radius: 50%; border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.08); color: #38bdf8; cursor: pointer;
+    transition: border-color .25s, background .25s, transform .2s;
+}
+.theme-toggle:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.16); }
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle:focus-visible { outline: 2px solid #38bdf8; outline-offset: 3px; }
+.theme-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .i-sun { display: none; }
+html[data-theme="light"] .theme-toggle .i-sun { display: block; }
+html[data-theme="light"] .theme-toggle .i-moon { display: none; }
+html[data-theme="light"] .theme-toggle { color: #0369a1; border-color: rgba(3, 105, 161, 0.35); background: rgba(3, 105, 161, 0.07); }
+@media (max-width: 768px) {
+    .theme-toggle { order: 2; margin-left: auto; margin-right: 8px; width: 40px; height: 40px; }
+    .hamburger { order: 3; }
+}
+
+/* no colour transitions while the theme flips, so the new theme is captured complete */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+
+/* ---- ink transition (View Transitions; see theme.js) ---- */
+html.ink-switch::view-transition-old(root),
+html.ink-switch::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.ink-switch::view-transition-new(root) {
+    -webkit-mask: url("images/ink/ink-mask.png") no-repeat; mask: url("images/ink/ink-mask.png") no-repeat;
+    animation: ink-spread 2.6s cubic-bezier(.5, 0, .5, 1) both;
+}
+.ink-glow {
+    position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; view-transition-name: ink-glow;
+    background: radial-gradient(120% 120% at var(--ink-x) var(--ink-y), #38bdf8, #0ea5e9 45%, #0d6fc7 80%);
+    -webkit-mask: url("images/ink/ink-glow.png") no-repeat; mask: url("images/ink/ink-glow.png") no-repeat;
+    -webkit-mask-size: 0 0; mask-size: 0 0; -webkit-mask-position: var(--ink-x) var(--ink-y); mask-position: var(--ink-x) var(--ink-y);
+    opacity: 0;
+}
+.ink-glow.is-on { animation: ink-spread 2.6s cubic-bezier(.5, 0, .5, 1) both, ink-glow-fade 2.6s linear both; }
+html.ink-switch::view-transition-group(ink-glow) { animation: none; }
+html.ink-switch::view-transition-old(ink-glow), html.ink-switch::view-transition-new(ink-glow) { animation: none; }
+@keyframes ink-glow-fade { 0% { opacity: 0; } 6% { opacity: .9; } 75% { opacity: .8; } 100% { opacity: 0; } }
+@keyframes ink-spread {
+    from { -webkit-mask-size: 0 0; mask-size: 0 0; -webkit-mask-position: var(--ink-x) var(--ink-y); mask-position: var(--ink-x) var(--ink-y); }
+    to {
+        -webkit-mask-size: var(--ink-s) var(--ink-s); mask-size: var(--ink-s) var(--ink-s);
+        -webkit-mask-position: calc(var(--ink-x) - var(--ink-s) / 2) calc(var(--ink-y) - var(--ink-s) / 2);
+        mask-position: calc(var(--ink-x) - var(--ink-s) / 2) calc(var(--ink-y) - var(--ink-s) / 2);
+    }
+}
+
+/* ---- light theme: hand-tuned ---- */
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="light"] body { background-color: #f2f7fd; }
+
+/* the brand blue doubles as text (dates, kickers, links, active nav): one deeper sky that reads on white
+   and still carries white text on filled buttons */
+html[data-theme="light"] { --o-cyan: #0284c7; --cyan: #0284c7; --primary: #0284c7; --o-sky: #0369a1; }
+html[data-theme="light"] nav ul li a.active,
+html[data-theme="light"] nav ul li a:hover { color: #0369a1; }
+html[data-theme="light"] nav ul li a::after { background: #0284c7; }
