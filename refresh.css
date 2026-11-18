@@ -704,6 +704,32 @@ nav ul li a.active::after { width: 100%; }
     transition: transform 0.5s var(--o-ease), background-color 0.4s;
 }
 .cert-card:hover .cert-card-icon { transform: rotate(-8deg) scale(1.06); background: rgba(56, 189, 248, 0.22); }
+/* Issuer logo tile: a white enamel badge with the issuer's own colours, edged in the site's cyan */
+.cert-card-logo {
+    flex: none;
+    position: relative;
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    padding: 8px;
+    overflow: hidden;
+    border-radius: 13px;
+    background: linear-gradient(160deg, #ffffff 0%, #eef4fb 100%);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 6px 18px -6px rgba(56, 189, 248, 0.45), inset 0 -2px 0 rgba(2, 6, 23, 0.06);
+    transition: transform 0.5s var(--o-ease), box-shadow 0.4s;
+}
+.cert-card-logo::after { /* glossy sheen across the top half */
+    content: "";
+    position: absolute; inset: 0 0 50% 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+.cert-card-logo svg, .cert-card-logo img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.cert-card-logo:has(.mono) { padding: 4px; }
+.cert-card-logo .mono text { font-family: var(--o-display), system-ui, sans-serif; }
+.cert-card-logo .serif text { font-family: Georgia, "Times New Roman", serif; }
+.cert-card-logo--full { padding: 0; }
+.cert-card-logo--full img { object-fit: cover; }
+.cert-card:hover .cert-card-logo { transform: rotate(-8deg) scale(1.06); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6), 0 10px 26px -6px rgba(56, 189, 248, 0.6), inset 0 -2px 0 rgba(2, 6, 23, 0.06); }
 .cert-card-cat { color: var(--o-cyan); font-size: 0.82rem; font-weight: 600; }
 .cert-card-year {
     margin-left: auto;
