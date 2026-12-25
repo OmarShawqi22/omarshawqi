@@ -657,6 +657,7 @@ nav ul li a.active::after { width: 100%; }
     box-shadow: 0 0 0 1px var(--o-line-2);
 }
 .vol-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.vol-logo--crest { padding: 4px 10px; } /* tall emblem: use the tile's full height */
 .vol-logo--icon {
     background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(2, 132, 199, 0.08));
     color: var(--o-cyan);

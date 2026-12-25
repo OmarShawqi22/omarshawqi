@@ -145,7 +145,7 @@ AR = {
         "أكملت برنامجًا تدريبيًا مكثفًا في HTML وCSS وJavaScript، وبنيت فيه أساسًا في تطوير واجهات المواقع الحديثة ومهارات برمجة عملية.",
     "Community": "المجتمع",
     "Humanitarian work, child protection training, relief programs, and youth education.": "عمل إنساني، وتدريب على حماية الطفل، وبرامج إغاثة، وتعليم الشباب.",
-    "UN Volunteers logo": "شعار متطوعي الأمم المتحدة", "Nov 2026": "نوفمبر 2026", "UN Volunteers × FAO": "متطوعو الأمم المتحدة × منظمة الفاو",
+    "Yemeni Students Union, AIU logo": "شعار اتحاد الطلبة اليمنيين، جامعة البخاري", "UN Volunteers logo": "شعار متطوعي الأمم المتحدة", "Nov 2026": "نوفمبر 2026", "UN Volunteers × FAO": "متطوعو الأمم المتحدة × منظمة الفاو",
     "Online volunteer · One Health & Antimicrobial Resistance campaign": "متطوع عن بُعد · حملة الصحة الواحدة ومقاومة مضادات الميكروبات",
     "Supported FAO's One Health and Antimicrobial Resistance campaign through the United Nations Volunteers programme, contributing 5 hours per week for 4 weeks to the Sustainable Development Goals.":
         "دعمت حملة منظمة الفاو عن الصحة الواحدة ومقاومة مضادات الميكروبات ضمن برنامج متطوعي الأمم المتحدة، بمعدل 5 ساعات أسبوعيًا لمدة 4 أسابيع، إسهامًا في أهداف التنمية المستدامة.",
