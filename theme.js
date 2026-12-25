@@ -4,6 +4,7 @@
    get an instant switch. The saved choice is applied in <head> before the page paints. */
 (function () {
     const doc = document.documentElement;
+    const tx = s => (window.AR_TEXT && AR_TEXT[s]) || s;
     const btn = document.querySelector('[data-theme-toggle]');
     if (!btn) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,7 +12,7 @@
 
     const sync = () => {
         const light = doc.dataset.theme === 'light';
-        btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+        btn.setAttribute('aria-label', light ? tx("Switch to dark mode") : tx("Switch to light mode"));
         btn.setAttribute('aria-pressed', String(light));
         if (meta) meta.content = light ? '#f2f7fd' : '#020617';
     };

@@ -4,354 +4,353 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#020617">
-    <!-- Preconnect to external resources for faster loading -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <title>Omar Shawqi | Portfolio</title>
+    <meta name="description" content="Omar Shawqi builds websites and web systems for businesses, in Arabic and English. Founder of ORAFDEV and Computer Science student in Malaysia.">
+    <title>Omar Shawqi | Web developer, founder of ORAFDEV</title>
     <script>try{var t=localStorage.getItem('omar-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+    <link rel="stylesheet" href="icons.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="refresh.css">
-    <link rel="stylesheet" href="theme-light.gen.css">
+    <!-- light-mode colours: first in line for light visitors, loaded quietly for everyone else -->
+    <script>document.write('<link rel="stylesheet" href="theme-light.gen.css"'+(document.documentElement.dataset.theme==='light'?'':' media="print" onload="this.media=\'all\'"')+'>')</script>
     <link rel="stylesheet" href="theme.css">
-    <!-- FONT AWESOME - load async to avoid render blocking -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'"/>
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/></noscript>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Omar Shawqi","url":"https://omarshawqi.dev/","image":"https://omarshawqi.dev/images/omar-photo.jpg","jobTitle":"Web developer","knowsLanguage":["ar","en"],"worksFor":{"@type":"Organization","name":"ORAFDEV","url":"https://orafdev.tech"},"affiliation":{"@type":"CollegeOrUniversity","name":"Albukhary International University"},"award":"Dean's List, Albukhary International University, Semester 2, 2025/2026","knowsAbout":["Web development","Online stores","Motion graphics","Meta Ads","Social media marketing"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Online stores"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Reels and motion graphics"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Ads and social media"}}],"sameAs":["https://www.linkedin.com/in/omarshawqi/","https://github.com/omarshawqi7722","https://instagram.com/7qz_2"]}</script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/images/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="canonical" href="https://omarshawqi.dev/">
+    <link rel="alternate" hreflang="en" href="https://omarshawqi.dev/">
+    <link rel="alternate" hreflang="ar" href="https://omarshawqi.dev/ar/">
+    <link rel="alternate" hreflang="x-default" href="https://omarshawqi.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Omar Shawqi">
+    <meta property="og:title" content="Omar Shawqi | Web developer, founder of ORAFDEV">
+    <meta property="og:description" content="Omar Shawqi builds websites and web systems for businesses, in Arabic and English. Founder of ORAFDEV and Computer Science student in Malaysia.">
+    <meta property="og:url" content="https://omarshawqi.dev/">
+    <meta property="og:image" content="https://omarshawqi.dev/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body>
+<body class="page-home">
+<a class="skip" href="#main">Skip to content</a>
 
 <div class="bg-animation"><div class="aurora-layer"></div></div>
 
 <!-- NAVBAR -->
 <nav>
-   <div class="logo">
-    <span class="logo-blue">Omar</span>
-    <span class="logo-white">Shawqi</span>
-</div>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
+   <a class="logo" href="/index.html" aria-label="Omar Shawqi, home"><span class="logo-blue">Omar</span> <span class="logo-white">Shawqi</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
     </button>
     <ul id="nav-menu">
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="about.html#certifications">Certificates</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="contact.html">Contact</a></li>
     </ul>
+    <a class="lang-switch" href="ar/index.html" hreflang="ar" lang="ar" aria-label="عربي: النسخة العربية" data-lang-link>عربي</a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="hero-content">
+<main id="main" tabindex="-1">
 
-        <!-- Available for work badge -->
-        <div class="available-badge">
-            <span class="avail-dot"></span>
-            Available for Work
-        </div>
-
-        <!-- Typing headline -->
-        <h1 class="hero-headline">
-            <span class="hero-hi">Hi, I'm </span><span id="typing-text" class="hero-typed"></span><span class="hero-cursor">|</span>
+<!-- ================= HERO ================= -->
+<section class="hm-hero" aria-labelledby="hm-title">
+    <div class="hm-copy">
+        <div class="available-badge"><span class="avail-dot"></span> Available for work</div>
+        <h1 id="hm-title" class="hm-title" aria-label="Hi, I'm Omar Shawqi">
+            <span aria-hidden="true">Hi, I'm <span class="hm-typed"><span id="typing-text" class="hero-typed">Omar Shawqi</span><span class="hero-cursor">|</span></span></span>
         </h1>
-
-        <!-- Rotating subtitles -->
-        <p class="hero-sub-rotate" id="hero-sub"></p>
-
-        <div class="social-icons">
-            <a href="https://wa.me/967772291980" target="_blank"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://instagram.com/7qz_2" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.facebook.com/share/17MF6jE2B3/" target="_blank"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/omarshawqi/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/omarshawqi7722" target="_blank"><i class="fab fa-github"></i></a>
+        <p class="hm-lede">I build websites and web systems for businesses, in Arabic and English. I founded ORAFDEV, a web development studio, and I study Computer Science in Malaysia.</p>
+        <div class="hm-cta">
+            <a href="projects.html" class="o-btn o-btn--primary">See my projects</a>
+            <a href="contact.html" class="hire-me-btn"><span class="hire-icon"><i class="fas fa-paper-plane"></i></span> Hire me</a>
         </div>
+        <ul class="hm-social">
+            <li><a href="https://wa.me/967772291980" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/omarshawqi/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a href="https://github.com/omarshawqi7722" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+            <li><a href="https://instagram.com/7qz_2" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+            <li><a href="https://www.facebook.com/share/17MF6jE2B3/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+        </ul>
+    </div>
 
-        <div class="hero-cta-row">
-            <a href="about.html" class="main-btn">Know About Me</a>
-            <a href="contact.html" class="hire-me-btn">
-                <span class="hire-icon"><i class="fas fa-paper-plane"></i></span>
-                Hire Me
-            </a>
-            <a href="projects.html" class="projects-btn">
-                <span class="projects-icon"><i class="fas fa-diagram-project"></i></span>
-                My Projects
-            </a>
-            <a href="#skills" class="main-btn secondary-btn">My Skills</a>
+    <!-- Three real projects as solid 3D screens inside a glossy ring (hero3d.js reads them from the buttons).
+         The still picture is for browsers that cannot draw the scene. -->
+    <div class="hm-stage" data-stage>
+        <canvas class="hm-gl" aria-hidden="true"></canvas>
+        <noscript><img class="hm-still" src="images/work/hero-still.webp" alt="ORAFDEV, Bazario and Next Stack on three screens" width="1200" height="1141"></noscript>
+        <div class="hm-dock">
+            <div class="hm-picks" role="group" aria-label="Bring a project to the front">
+                <button type="button" aria-pressed="true" data-name="orafdev.tech" data-kind="desktop" data-src="images/work/orafdev-dark.webp" data-url="https://orafdev.tech">ORAFDEV</button>
+                <button type="button" aria-pressed="false" data-name="Bazario" data-kind="desktop" data-src="images/work/bazario-dark.webp" data-url="https://bazario-store-sandy.vercel.app/">Bazario</button>
+                <button type="button" aria-pressed="false" data-name="Next Stack" data-kind="phone" data-src="images/work/nextstack-phone.webp" data-url="https://omarshawqi7722.github.io/next-stack-website/">Next Stack</button>
+            </div>
+            <a class="hm-visit" href="https://orafdev.tech" target="_blank" rel="noopener">Open <span>orafdev.tech</span></a>
         </div>
-
     </div>
 </section>
 
-<!-- ─── SKILLS SECTION ─── -->
-<section id="skills">
-
-  <div class="section-label"><span>MY SKILLS</span></div>
-  <h2 class="section-title">My Skills</h2>
-  <p class="section-sub">A combination of technical expertise, business knowledge,<br>and management skills that drive results.</p>
-
-  <div class="skills-grid">
-
-    <!-- 1. Programming -->
-    <div class="skill-card">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="16 18 22 12 16 6"/>
-          <polyline points="8 6 2 12 8 18"/>
-        </svg>
-      </div>
-      <div class="card-title">Programming</div>
-      <div class="tags">
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">C Language</span>
-        <span class="tag">C++</span>
-        <span class="tag">Java</span>
-        <span class="tag">Python</span>
-      </div>
+<!-- ================= WHERE HE WORKS ================= -->
+<section class="hm-work o-section" aria-labelledby="hm-work-title">
+    <div class="hm-work-head" data-reveal>
+        <h2 id="hm-work-title">Where I've worked</h2>
+        <a class="o-link" href="about.html#work">All my experience <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
     </div>
+    <ul class="wk-list" data-reveal>
+        <li><a class="wk o-spot" href="about.html#work">
+            <span class="wk-logo"><img src="images/logos/orafdev-mark.webp" alt="" width="56" height="56" loading="lazy"></span>
+            <span class="wk-text"><strong>ORAFDEV</strong><span>Founder</span></span>
+            <span class="wk-when">2026 — Present</span>
+        </a></li>
+        <li><a class="wk o-spot" href="about.html#xp-arvil">
+            <span class="wk-logo wk-logo--dark"><img src="images/logos/arvil-group-logo.webp" alt="" width="56" height="56" loading="lazy"></span>
+            <span class="wk-text"><strong>ARVIL Group</strong><span>Sales and payments</span></span>
+            <span class="wk-when">2025 — Present</span>
+        </a></li>
+        <li><a class="wk o-spot" href="about.html#xp-alttor">
+            <span class="wk-logo"><img src="images/logos/alttor-logo.webp" alt="" width="56" height="56" loading="lazy"></span>
+            <span class="wk-text"><strong>Alttor.CEGS</strong><span>Front-end project</span></span>
+            <span class="wk-when">2026</span>
+        </a></li>
+        <li><a class="wk o-spot" href="about.html#xp-aiu-shop">
+            <span class="wk-logo"><img src="images/logos/aiu-shop-logo.webp" alt="" width="56" height="56" loading="lazy"></span>
+            <span class="wk-text"><strong>AIU Shop</strong><span>Marketing co-lead</span></span>
+            <span class="wk-when">2026 — Present</span>
+        </a></li>
+    </ul>
+</section>
 
-    <!-- 2. Web Development -->
-    <div class="skill-card">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="2" y1="12" x2="22" y2="12"/>
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-        </svg>
-      </div>
-      <div class="card-title">Web Development</div>
-      <div class="tags">
-        <span class="tag">Responsive Design</span>
-        <span class="tag">Front-End Development</span>
-        <span class="tag">UI/UX Basics</span>
-        <span class="tag">Website Deployment</span>
-        <span class="tag">GitHub Pages</span>
-      </div>
+<!-- ================= SELECTED WORK ================= -->
+<section class="home-work o-section" aria-labelledby="home-work-title">
+    <div class="o-head" data-reveal>
+        <h2 id="home-work-title">Selected work</h2>
+        <p class="o-sub">My studio, a store we built, and two student projects. Every one opens live.</p>
     </div>
-
-    <!-- 3. Business & Marketing -->
-    <div class="skill-card">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="20" x2="18" y2="10"/>
-          <line x1="12" y1="20" x2="12" y2="4"/>
-          <line x1="6" y1="20" x2="6" y2="14"/>
-          <polyline points="22 4 12 14 9 11 2 18"/>
-        </svg>
-      </div>
-      <div class="card-title">Business &amp; Marketing</div>
-      <div class="tags">
-        <span class="tag">Digital Marketing</span>
-        <span class="tag">Social Media Management</span>
-        <span class="tag">E-Commerce</span>
-        <span class="tag">Content Creation</span>
-        <span class="tag">Sales</span>
-        <span class="tag">Brand Building</span>
-        <span class="tag">Market Research</span>
-      </div>
-    </div>
-
-    <!-- 4. Online Store Management -->
-    <div class="skill-card">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"/>
-          <circle cx="20" cy="21" r="1"/>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-        </svg>
-      </div>
-      <div class="card-title">Online Store Management</div>
-      <div class="store-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="2"/>
-          <path d="M9 9h6M9 13h6M9 17h4"/>
-        </svg>
-        <div class="store-item-text">
-          <strong>Elite Vibes Store</strong>
-          <span>(Digital Services Store)</span>
+    <article class="pj-feature" data-cats="software business" data-reveal>
+        <a class="pj-feature-media" href="https://orafdev.tech" target="_blank" rel="noopener" aria-label="Visit ORAFDEV" data-tilt>
+            <div class="pj-window">
+                <div class="pj-window-bar" aria-hidden="true"><i></i><i></i><i></i><span>orafdev.tech</span></div>
+                <img class="only-light" src="images/work/orafdev-light.webp" alt="ORAFDEV website home page" width="1440" height="900" loading="lazy">
+                <img class="only-dark" src="images/work/orafdev-dark.webp" alt="ORAFDEV website home page" width="1440" height="900" loading="lazy">
+            </div>
+        </a>
+        <div class="pj-feature-body">
+            <div class="pj-tags"><span class="pj-tag pj-tag--founder"><i class="fas fa-crown"></i> Founder</span><span class="pj-tag">Web studio</span></div>
+            <h2>ORAFDEV</h2>
+            <p>The web development studio I founded. We build company websites, online stores, and business systems, fully online and in Arabic and English.</p>
+            <dl class="pj-facts"><div><dt>My role</dt><dd>Founder</dd></div><div><dt>Site built with</dt><dd>HTML, CSS, JavaScript, Three.js</dd></div></dl>
+            <div class="pj-links">
+                <a href="https://orafdev.tech" target="_blank" rel="noopener" class="wbtn wbtn--live"><i class="fas fa-arrow-up-right-from-square"></i> Visit site</a>
+            </div>
         </div>
-      </div>
-      <div class="store-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 6v6l4 2"/>
-        </svg>
-        <div class="store-item-text">
-          <strong>Founder OZO STORE</strong>
-          <span>(Watch Product Store)</span>
+    </article>
+
+    <article class="pj-feature pj-feature--flip" data-cats="client software business" data-reveal>
+        <a class="pj-feature-media" href="https://bazario-store-sandy.vercel.app/" target="_blank" rel="noopener" aria-label="Visit Bazario" data-tilt>
+            <div class="pj-window">
+                <div class="pj-window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Bazario</span></div>
+                <img class="only-light" src="images/work/bazario-light.webp" alt="Bazario online store home page" width="1200" height="750" loading="lazy">
+                <img class="only-dark" src="images/work/bazario-dark.webp" alt="Bazario online store home page" width="1440" height="900" loading="lazy">
+            </div>
+        </a>
+        <div class="pj-feature-body">
+            <div class="pj-tags"><span class="pj-tag pj-tag--biz">ORAFDEV team project</span><span class="pj-tag">Online store</span></div>
+            <h2>Bazario</h2>
+            <p>An online store with a 3D product showroom, live search, and a checkout you hold to confirm. The owner runs orders, stock, and promotions from a dashboard.</p>
+            <dl class="pj-facts"><div><dt>Made by</dt><dd>The ORAFDEV team</dd></div><div><dt>Built with</dt><dd>Django</dd></div></dl>
+            <div class="pj-links">
+                <a href="https://bazario-store-sandy.vercel.app/" target="_blank" rel="noopener" class="wbtn wbtn--live"><i class="fas fa-arrow-up-right-from-square"></i> Visit site</a>
+                <a href="https://orafdev.tech/work/bazario.html" target="_blank" rel="noopener" class="wbtn wbtn--src"><i class="fas fa-book-open"></i> Case study</a>
+            </div>
         </div>
-      </div>
-      <div class="tags" style="margin-top:12px;">
-        <span class="tag">Product Management</span>
-        <span class="tag">Order Handling</span>
-        <span class="tag">Customer Service</span>
-        <span class="tag">Store Analytics</span>
-        <span class="tag">Instagram Promotion</span>
-        <span class="tag">META Ads</span>
-      </div>
+    </article>
+
+    <div class="pj-grid home-more" data-reveal-group>
+        <article class="pj-card o-spot" data-cats="software academic">
+            <a class="pj-card-media" href="https://omarshawqi7722.github.io/isrraaff/" target="_blank" rel="noopener" aria-label="Open the Israf Guard live demo">
+                <img src="images/work/israf-cover.webp" alt="Israf Guard: a student picks a discounted meal on a phone and on a laptop" loading="lazy" width="1440" height="900">
+            </a>
+            <div class="pj-card-body">
+                <div class="pj-tags"><span class="pj-tag pj-tag--academic"><i class="fas fa-graduation-cap"></i> Academic</span><span class="pj-tag">Food waste</span></div>
+                <h3>Israf Guard</h3>
+                <p>A Malaysian platform idea that connects students with affordable surplus meals and helps local restaurants sell food that would go to waste.</p>
+                <div class="pj-links">
+                    <a href="https://omarshawqi7722.github.io/isrraaff/" target="_blank" rel="noopener" class="wbtn wbtn--live wbtn--sm"><i class="fas fa-arrow-up-right-from-square"></i> Live demo</a>
+                    <a href="https://github.com/OMARSHAWQI7722/isrraaff" target="_blank" rel="noopener" class="wbtn wbtn--src wbtn--sm"><i class="fab fa-github"></i> Source</a>
+                </div>
+            </div>
+        </article>
+        <article class="pj-card o-spot" data-cats="software">
+            <a class="pj-card-media" href="https://omarshawqi7722.github.io/next-stack-website/" target="_blank" rel="noopener" aria-label="Open the Next Stack live demo">
+                <img src="images/covers/next-stack-cover.webp" alt="Next Stack website preview" loading="lazy" width="1536" height="1024">
+            </a>
+            <div class="pj-card-body">
+                <div class="pj-tags"><span class="pj-tag">Student tech community</span><span class="pj-tag">3ZERO Club</span></div>
+                <h3>Next Stack</h3>
+                <p>The website of a student-led tech community at Albukhary International University: workshops, real projects, and practical programs. A 3ZERO Club initiative.</p>
+                <div class="pj-links">
+                    <a href="https://omarshawqi7722.github.io/next-stack-website/" target="_blank" rel="noopener" class="wbtn wbtn--live wbtn--sm"><i class="fas fa-arrow-up-right-from-square"></i> Live demo</a>
+                    <a href="https://github.com/OMARSHAWQI7722/next-stack-website" target="_blank" rel="noopener" class="wbtn wbtn--src wbtn--sm"><i class="fab fa-github"></i> Source</a>
+                </div>
+            </div>
+        </article>
+        <a class="home-all o-spot" href="projects.html">
+            <strong>All projects</strong>
+            <span>OZO Store, a C++ toolkit, a Java desktop app, and a campus network design.</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="skills" class="hm-skills o-section" aria-labelledby="skills-title">
+    <div class="o-head" data-reveal>
+        <h2 id="skills-title">What I can make for you</h2>
+        <p class="o-sub">Every service comes with work you can watch or open. Pick one and tell me what you have in mind.</p>
     </div>
 
-    <!-- 5. Customer Management -->
-    <div class="skill-card">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
-      </div>
-      <div class="card-title">Customer Management</div>
-      <div class="tags">
-        <span class="tag">Customer Support</span>
-        <span class="tag">Client Communication</span>
-        <span class="tag">Sales Strategy</span>
-        <span class="tag">Customer Relations</span>
-        <span class="tag">Problem Solving</span>
-        <span class="tag">Payment Coordination</span>
-        
-      </div>
-      <div class="company-badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
+    <article class="sv-reels" data-reveal>
+        <div class="sv-reels-text">
+            <h3>Reels and motion graphics</h3>
+            <p>Short vertical videos for shops and brands: animated logos, product shots, moving type, effects, and voice-over in Arabic or English. I also design posters and post images in the same style.</p>
+            <ul class="xp-tags"><li>Promo reels</li><li>Logo animation</li><li>Product videos</li><li>2D characters</li><li>Posters</li></ul>
+            <div class="sv-reels-act">
+                <a href="https://wa.me/967772291980?text=Hi%20Omar%2C%20I%27d%20like%20a%20reel%20for%20my%20business." target="_blank" rel="noopener" class="o-btn o-btn--primary"><i class="fab fa-whatsapp" aria-hidden="true"></i> Ask for a reel</a>
+                <a href="https://www.instagram.com/orafdev" target="_blank" rel="noopener" class="o-link">More on ORAFDEV's Instagram <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+        </div>
+        <ul class="sv-strip" aria-label="Reels I made">
+            <li><a class="rl" href="media/orafdev.mp4" aria-label="Watch the ORAFDEV reel with sound">
+                <video data-src="media/orafdev-loop.mp4" poster="media/orafdev.webp" width="480" height="854" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                <span class="rl-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                <span class="rl-name"><strong>ORAFDEV</strong><span>Studio promo</span></span>
+            </a></li>
+            <li><a class="rl" href="media/abubakr.mp4" aria-label="Watch the Abu Bakr reel with sound">
+                <video data-src="media/abubakr-loop.mp4" poster="media/abubakr.webp" width="480" height="854" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                <span class="rl-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                <span class="rl-name"><strong>Abu Bakr</strong><span>Furniture and decor ad</span></span>
+            </a></li>
+            <li><a class="rl" href="media/honey.mp4" aria-label="Watch the honey shop reel with sound">
+                <video data-src="media/honey-loop.mp4" poster="media/honey.webp" width="480" height="854" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                <span class="rl-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                <span class="rl-name"><strong>Zuhoor Al-Tabiah</strong><span>Honey shop ad</span></span>
+            </a></li>
+            <li><a class="rl" href="media/tasyeer.mp4" aria-label="Watch the Tasyeer app reel with sound">
+                <video data-src="media/tasyeer-loop.mp4" poster="media/tasyeer.webp" width="480" height="854" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                <span class="rl-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                <span class="rl-name"><strong>Tasyeer</strong><span>Laundry app explainer</span></span>
+            </a></li>
+            <li><a class="rl" href="media/kivo.mp4" aria-label="Watch the Kivo reel with sound">
+                <video data-src="media/kivo-loop.mp4" poster="media/kivo.webp" width="480" height="854" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+                <span class="rl-play" aria-hidden="true"><i class="fas fa-play"></i></span>
+                <span class="rl-name"><strong>Kivo</strong><span>Animated explainer</span></span>
+            </a></li>
+        </ul>
+    </article>
+
+    <div class="sv-grid" data-reveal-group>
+        <article class="sv sv--shot o-spot">
+            <div class="sv-shot" aria-hidden="true">
+                <img src="images/work/nextstack.webp" alt="" width="1440" height="900" loading="lazy">
+            </div>
+            <h3>Websites</h3>
+            <p>Company sites, landing pages, and business systems that work on every phone, in Arabic and English.</p>
+            <p class="sv-proof">See <a href="https://orafdev.tech" target="_blank" rel="noopener">ORAFDEV</a>, <a href="https://omarshawqi7722.github.io/next-stack-website/" target="_blank" rel="noopener">Next Stack</a>, <a href="https://omarshawqi7722.github.io/isrraaff/" target="_blank" rel="noopener">Israf Guard</a>, and this site</p>
+            <a class="o-link sv-ask" href="https://wa.me/967772291980?text=Hi%20Omar%2C%20I%27d%20like%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Ask for a website <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="sv sv--shot o-spot">
+            <div class="sv-shot" aria-hidden="true">
+                <img class="only-light" src="images/work/bazario-light.webp" alt="" width="1200" height="750" loading="lazy">
+                <img class="only-dark" src="images/work/bazario-dark.webp" alt="" width="1440" height="900" loading="lazy">
+            </div>
+            <h3>Online stores</h3>
+            <p>Products, cart, checkout, and a dashboard for the owner. Built with code or on Odoo.</p>
+            <p class="sv-proof">I ran one myself: <a href="https://ozostore.odoo.com" target="_blank" rel="noopener">OZO Store</a> sold 230+ watches</p>
+            <a class="o-link sv-ask" href="https://wa.me/967772291980?text=Hi%20Omar%2C%20I%27d%20like%20an%20online%20store." target="_blank" rel="noopener">Ask for a store <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="sv o-spot">
+            <i class="sv-icon fas fa-bullhorn" aria-hidden="true"></i>
+            <h3>Ads and social media</h3>
+            <p>Meta Ads, content, and brand identity.</p>
+            <p class="sv-proof">506K+ views for OZO Store on Instagram. Now co-leading marketing at <a href="https://www.aiushop.net" target="_blank" rel="noopener">AIU Shop</a></p>
+            <a class="o-link sv-ask" href="https://wa.me/967772291980?text=Hi%20Omar%2C%20I%27d%20like%20help%20with%20ads%20and%20social%20media." target="_blank" rel="noopener">Ask about marketing <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="sv o-spot">
+            <i class="sv-icon fas fa-handshake" aria-hidden="true"></i>
+            <h3>Sales and customer care</h3>
+            <p>Replies, follow-up, and payment coordination in Arabic and English.</p>
+            <p class="sv-proof">Since 2025 with <a href="https://www.facebook.com/ArvilGroup" target="_blank" rel="noopener">ARVIL Group</a>, across Yemen and Egypt</p>
+            <a class="o-link sv-ask" href="https://wa.me/967772291980?text=Hi%20Omar%2C%20I%27d%20like%20help%20with%20sales%20and%20customer%20care." target="_blank" rel="noopener">Ask about this <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+        <article class="sv o-spot">
+            <i class="sv-icon fas fa-code" aria-hidden="true"></i>
+            <h3>Programming</h3>
+            <p>C, C++, Java, Python, and JavaScript, for tools and desktop apps.</p>
+            <p class="sv-proof">See my <a href="https://github.com/OMARSHAWQI7722/Final-project" target="_blank" rel="noopener">C++ toolkit</a> with 35+ modules and a <a href="https://github.com/OMARSHAWQI7722/car-supplier-management-system" target="_blank" rel="noopener">Java desktop app</a></p>
+            <a class="o-link sv-ask" href="https://github.com/omarshawqi7722" target="_blank" rel="noopener">My code on GitHub <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+    </div>
+</section>
+
+<!-- ================= RECOMMENDATION ================= -->
+<section class="hm-quote o-section" aria-label="Recommendation">
+    <figure data-reveal>
+        <blockquote><p>“He can put the right man in the right position and lead any project towards success with a clear vision.”</p></blockquote>
+        <figcaption>
+            <span><strong>Mustafa Mubarz</strong> <span>Co-Founder and COO, ORAFDEV</span></span>
+            <a class="o-link" href="https://www.linkedin.com/in/omarshawqi/" target="_blank" rel="noopener">All recommendations on LinkedIn <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </figcaption>
+    </figure>
+</section>
+
+<!-- ================= CONTACT CALL ================= -->
+<section class="home-cta o-section" aria-labelledby="home-cta-title">
+    <div class="ab-cv-card o-spot" data-reveal>
         <div>
-         Customer Management at
-<a href="https://www.facebook.com/ArvilGroup"
-target="_blank">
-    Arvil Company
-</a>
-
-<br>
-
-From Egypt in Yemen 
+            <h2 id="home-cta-title">Tell me what your business needs</h2>
+            <p>Write in Arabic or English. A few lines are enough to start.</p>
         </div>
-      </div>
-    </div>
-
-    <!-- 6. Design & Odoo -->
-    <div class="skill-card">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="20" height="14" rx="2"/>
-          <line x1="8" y1="21" x2="16" y2="21"/>
-          <line x1="12" y1="17" x2="12" y2="21"/>
-        </svg>
-      </div>
-      <div class="card-title">Design &amp; Odoo</div>
-      <div class="odoo-block">
-        <div class="tags">
-          <span class="tag">UI/UX Design</span>
-          <span class="tag">Graphic Design</span>
-          <span class="tag">Figma</span>
-          <span class="tag">Canva design</span>
-           <span class="tag">Wordpress</span>
-        </div>
-        <div class="odoo-logo"><span class="odoo-logo-text">odoo</span></div>
-        <div class="odoo-desc">
-          Built and fully managed a complete <a href="https://ozostore.odoo.com" target="_blank" rel="noopener">Odoo platform</a><br>
-          (from design to deployment).<br>
-          Handled all customizations and modules alone.
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-<!-- ─── END SKILLS SECTION ─── -->
-
-<!-- PROGRAMMING SKILLS BARS SECTION -->
-<section class="skills-section">
-    <h2>Programming Skills</h2>
-
-    <!-- C -->
-    <div class="skill">
-        <div class="skill-info">
-            <span>C Language</span>
-            <span>80%</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-fill c"></div>
+        <div class="ab-cv-actions">
+            <a href="https://wa.me/967772291980" target="_blank" rel="noopener" class="o-btn o-btn--primary"><i class="fab fa-whatsapp" aria-hidden="true"></i> Message me on WhatsApp</a>
+            <a href="contact.html" class="o-btn o-btn--ghost">Other ways to reach me</a>
         </div>
     </div>
-
-    <!-- C++ -->
-    <div class="skill">
-        <div class="skill-info">
-            <span>C++</span>
-            <span>85%</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-fill cpp"></div>
-        </div>
-    </div>
-
-    <!-- HTML -->
-    <div class="skill">
-        <div class="skill-info">
-            <span>HTML</span>
-            <span>90%</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-fill html"></div>
-        </div>
-    </div>
-
-    <!-- CSS -->
-    <div class="skill">
-        <div class="skill-info">
-            <span>CSS</span>
-            <span>70%</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-fill css"></div>
-        </div>
-    </div>
-
-    <!-- JavaScript -->
-    <div class="skill">
-        <div class="skill-info">
-            <span>JavaScript</span>
-            <span>60%</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-fill js"></div>
-        </div>
-    </div>
-
-    <!-- Java -->
-    <div class="skill">
-        <div class="skill-info">
-            <span>Java</span>
-            <span>80%</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-fill java"></div>
-        </div>
-    </div>
-
-    <!-- Python -->
-    <div class="skill">
-        <div class="skill-info">
-            <span>Python</span>
-            <span>59%</span>
-        </div>
-        <div class="skill-bar">
-            <div class="skill-fill python"></div>
-        </div>
-    </div>
-
 </section>
 
-<script src="script.js"></script>
-<script src="theme.js"></script>
-<script src="motion.js"></script>
+</main>
+
+<footer class="ft">
+    <div class="ft-in">
+        <p class="ft-name">Omar Shawqi</p>
+        <div class="ft-links">
+            <a href="/index.html">Home</a><a href="/about.html">About</a><a href="/projects.html">Projects</a><a href="/contact.html">Contact</a><a href="https://orafdev.tech" target="_blank" rel="noopener">ORAFDEV</a>
+        </div>
+        <ul class="hm-social">
+            <li><a href="https://wa.me/967772291980" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/omarshawqi/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+            <li><a href="https://github.com/omarshawqi7722" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+            <li><a href="https://instagram.com/7qz_2" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+            <li><a href="https://www.facebook.com/share/17MF6jE2B3/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+        </ul>
+    </div>
+</footer>
+
+<script src="script.js" defer></script>
+<script src="theme.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="hero3d.js" defer></script>
     
- <script src="tracking.js"></script>
+ <script src="tracking.js" defer></script>
 </body>
 </html>

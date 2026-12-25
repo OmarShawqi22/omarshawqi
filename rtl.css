@@ -1,0 +1,68 @@
+/* Arabic pages only (ar/*.html): Arabic typeface, and everything that has a left or a right mirrored.
+   Grids and flex rows turn around by themselves; this file holds the rest. */
+
+:root {
+    --o-text:    'Inter', 'IBM Plex Sans Arabic', 'Inter Fallback', Arial, sans-serif;
+    --o-display: 'Space Grotesk', 'IBM Plex Sans Arabic', 'Inter Fallback', Arial, sans-serif;
+}
+
+/* Arabic letters are joined: spacing them breaks the words, and they need taller lines */
+body, body * { letter-spacing: 0 !important; }
+.hm-title, .ab-intro-text h1, .pj-hero h1, .ct-head h1, .o-head h2, .pj-feature-body h2, .ofd-title { line-height: 1.32; }
+.pj-hero h1, .ct-head h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); }
+.hm-typed { min-height: 1.32em; }
+.hm-lede { line-height: 1.9; }
+.pj-card-body h3, .cert-card h3, .xp-body h3, .vol-text h3, .home-all strong { line-height: 1.5; }
+
+/* ---------- nav ---------- */
+nav ul li a::after { left: auto; right: 0; }
+.o-progress { transform-origin: 100% 50%; background: linear-gradient(270deg, var(--o-deep), var(--o-cyan)); }
+.skip { left: auto; right: 16px; }
+
+/* ---------- arrows ---------- */
+.fa-arrow-right, .fa-arrow-up-right-from-square, .fa-up-right-from-square, .fa-paper-plane,
+.fa-chevron-left, .fa-chevron-right { transform: scaleX(-1); }
+.o-link:hover i, .cert-card-btn:hover i { transform: translateX(-3px) scaleX(-1); }
+.home-all:hover i { transform: translateX(-6px) scaleX(-1); }
+
+.hm-work-head .o-link i { transform: scaleX(-1); }
+.sv h3, .sv-reels h3, .edu-grid h3, .rl-name strong, .hm-quote blockquote p { line-height: 1.5; }
+.sv p, .edu-grid p { line-height: 1.85; }
+.rl-play, .rl-box .cv-modal-close { right: auto; left: 12px; }
+.wk-text strong, .hm-work-head h2 { line-height: 1.5; }
+
+/* ---------- about ---------- */
+.ab-intro-text { text-align: right; }
+.ab-chip--a { left: auto; right: -9%; }
+.ab-chip--b { right: auto; left: -12%; }
+.ab-chip--c { left: auto; right: 2%; }
+.ab-stat + .ab-stat { border-left: 0; border-right: 1px solid var(--o-line); }
+.xp-rail { left: auto; right: calc(var(--logo) / 2 - 1px); }
+.xp-item:hover .xp-body { transform: translateX(-4px); }
+.cert-card-year, .cv-modal-foot .o-btn { margin-left: 0; margin-right: auto; }
+.cert-card h3, .cert-card-org, .cv-modal-head h3, .cv-modal-head p { text-align: right; }
+#cert-modal-count { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- projects ---------- */
+.pj-card-logo { left: auto; right: 14px; }
+.pj-window-bar { direction: ltr; } /* a browser window looks the same in every language */
+
+/* ---------- contact ---------- */
+.ct-head p { margin-bottom: 26px; }
+.page-contact .ct-side .contact-card, .page-contact .ct-side .contact-info,
+.page-contact .ct-side .contact-info h2, .page-contact .ct-side .contact-info p { text-align: right !important; }
+.contact-info a[href^="tel:"], .contact-info a[href^="mailto:"], .contact-info a[href*="wa.me"] { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.ct-form input[type="email"]:not(:placeholder-shown) { direction: ltr; text-align: right; }
+
+@media (max-width: 1024px) {
+    .ab-stat:nth-child(3) { border-right: 0; }
+    .ab-chip--a { right: -4%; }
+    .ab-chip--b { left: -4%; }
+}
+@media (max-width: 768px) { .xp-item:hover .xp-body { transform: none; } }
+@media (max-width: 600px) {
+    .ab-chip--a { right: -6%; }
+    .ab-chip--b { left: -6%; }
+    .ab-chip--c { right: -2%; }
+    .cv-modal-foot .o-btn { margin-right: 0; }
+}

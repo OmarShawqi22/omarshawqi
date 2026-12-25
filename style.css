@@ -1,9 +1,12 @@
+/* Arial shaped like Inter, so nothing moves when Inter arrives */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); ascent-override: 90.49%; descent-override: 22.56%; line-gap-override: 0%; size-adjust: 107.06%; }
+@font-face { font-family: 'Space Grotesk'; src: url('fonts/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
 /* ================================================================
    Omar Shawqi — Portfolio
    style.css  |  One unified stylesheet for all pages
    Fonts: Space Grotesk (display) + Inter (body)
    ================================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
     /* layout */
@@ -38,12 +41,12 @@
 }
 
 body {
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: var(--o-text);
 }
 
 h1, h2, h3, h4, .logo, .nav-logo,
 .hero-content h1, .about-container h1, .about-container h2 {
-    font-family: 'Space Grotesk', 'Inter', Arial, sans-serif;
+    font-family: var(--o-display);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -66,12 +69,6 @@ body {
     to   { opacity: 1; }
 }
 
-/* Faster fade-out, no scale (scale triggers layout recalc on mobile) */
-.fade-out {
-    opacity: 0;
-    transition: opacity 0.25s ease;
-}
-
 /* ================================================================
    BACKGROUND ANIMATION
    ================================================================ */
@@ -88,17 +85,12 @@ body {
     contain: strict;
 }
 
-/* Slowly rotating, colour-shifting aurora ring — the "alive" layer */
+/* Slowly rotating aurora ring, the "alive" layer. The blur is baked into the image
+   (tools/bake_glow.py), because blurring a layer this size live held back the first paint. */
 .bg-animation .aurora-layer {
     position: absolute;
-    inset: -25%;
-    background: conic-gradient(from 0deg at 50% 45%,
-        rgba(56, 189, 248, 0.20),
-        rgba(13, 111, 199, 0.16),
-        rgba(14, 165, 233, 0.16),
-        rgba(56, 189, 248, 0.20)
-    );
-    filter: blur(90px) saturate(150%);
+    inset: -52.8% -42.4%;
+    background: url("images/glow-dark.webp") center / 100% 100% no-repeat;
     mix-blend-mode: screen;
     opacity: 0.6;
     animation: auroraSpin 46s linear infinite, auroraBreathe 12s ease-in-out infinite alternate;
@@ -110,9 +102,10 @@ body {
     to   { transform: rotate(360deg); }
 }
 
+/* only the opacity moves: animating the blur itself redrew the whole layer every frame */
 @keyframes auroraBreathe {
-    0%   { opacity: 0.45; filter: blur(90px) saturate(140%); }
-    100% { opacity: 0.7;  filter: blur(110px) saturate(170%); }
+    0%   { opacity: 0.45; }
+    100% { opacity: 0.7; }
 }
 
 /* Fine moving grid */
@@ -132,22 +125,21 @@ body {
     will-change: transform;
 }
 
-/* Primary top-right orb — reduced blur for mobile */
+/* Primary top-right orb; its stops already include the softness a 50px blur gave it */
 .bg-animation::after {
     content: "";
     position: absolute;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 65%);
-    filter: blur(50px);
-    top: -150px;
-    right: -150px;
+    width: 850px;
+    height: 850px;
+    background: radial-gradient(circle closest-side, rgba(56, 189, 248, 0.1391) 0%, rgba(56, 189, 248, 0.124) 15%, rgba(56, 189, 248, 0.09) 30%, rgba(56, 189, 248, 0.0515) 45%, rgba(56, 189, 248, 0.0185) 60%, rgba(56, 189, 248, 0.0031) 75%, rgba(56, 189, 248, 0.0) 100%);
+    top: -275px;
+    right: -275px;
     animation: orbFloat1 18s ease-in-out infinite alternate;
     will-change: transform;
 }
 
 @media (max-width: 768px) {
-    .bg-animation .aurora-layer { opacity: 0.4; filter: blur(60px) saturate(130%); }
+    .bg-animation .aurora-layer { opacity: 0.4; }
 }
 
 @keyframes gridMove {
@@ -2377,13 +2369,6 @@ html { scroll-behavior: smooth; }
     .projects-section { padding: 1rem 5% 4rem; }
 }
 
-.fab,
-.fas,
-.far,
-.fa-brands,
-.fa-solid {
-    font-family: "Font Awesome 6 Brands", "Font Awesome 6 Free" !important;
-}
 :root{
     --cyan:#38bdf8;
 }
@@ -2407,7 +2392,7 @@ html { scroll-behavior: smooth; }
     gap: 10px;
     padding: 18px 44px;
     border-radius: 50px;
-    background: linear-gradient(135deg, #f97316, #ef4444);
+    background: linear-gradient(135deg, #c2410c, #dc2626);
     color: white;
     text-decoration: none;
     font-size: 20px;
@@ -2424,7 +2409,7 @@ html { scroll-behavior: smooth; }
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #fb923c, #f87171);
+    background: linear-gradient(135deg, #c84a0b, #d91f3a);
     opacity: 0;
     transition: 0.4s;
     border-radius: 50px;
@@ -2731,7 +2716,7 @@ html { scroll-behavior: smooth; }
     padding: 15px 18px;
     color: white;
     font-size: 16px;
-    font-family: 'Inter', Arial, sans-serif;
+    font-family: var(--o-text);
     transition: 0.35s ease;
     outline: none;
     resize: none;

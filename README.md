@@ -90,7 +90,7 @@ Visitor analytics and contact messages go to a separate **admin dashboard** I bu
 | **CSS3** | Layout, animations, glassmorphism, responsive design |
 | **Vanilla JavaScript** | Menu, typing effect, certificate viewer, particles, scroll effects, filtering |
 | **Font Awesome 6** | Icons |
-| **EmailJS** | Contact form delivery, with a `mailto:` fallback |
+| **WhatsApp and email links** | Contact form: opens the message in the visitor's own app |
 | **Next.js + Supabase** (separate repo) | Admin dashboard API for analytics and messages |
 | **GitHub Pages** | Hosting |
 
@@ -132,7 +132,7 @@ cd omar-shawqi-portfolio
 
 Open `index.html` in your browser, or use the **Live Server** extension in VS Code so page transitions and relative links behave exactly as they do online.
 
-> **Contact form:** to send real emails, replace `YOUR_PUBLIC_KEY` in `contact.html` with your EmailJS public key. Until you do, the form opens the visitor's mail app instead.
+> **Contact form:** it opens WhatsApp, or the visitor's email app, with the message filled in. Change the WhatsApp number in `script.js` and the address in `contact.html`.
 
 ---
 

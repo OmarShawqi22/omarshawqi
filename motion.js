@@ -59,34 +59,43 @@
             }));
         }
 
-        function frame() {
+        // Drawn 30 times a second: at this drift speed it looks the same as 60 and costs half.
+        // Lines are grouped into a few strengths, so a frame is a handful of strokes instead of hundreds.
+        const LEVELS = 5;
+        let last = 0;
+        function frame(now) {
             if (!running) return;
+            requestAnimationFrame(frame);
+            if (now - last < 30) return;
+            last = now;
             ctx.clearRect(0, 0, W, H);
+            const lines = Array.from({ length: LEVELS }, () => new Path2D());
+            const near = new Path2D(), far = new Path2D(), max = linkDist * linkDist;
             for (let i = 0; i < pts.length; i++) {
                 const p = pts[i];
-                p.x += p.vx; p.y += p.vy;
+                p.x += p.vx * 2; p.y += p.vy * 2;
                 if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
                 if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
 
                 // gentle pull toward the cursor
                 const mx = mouse.x - p.x, my = mouse.y - p.y;
-                const md = mx * mx + my * my;
-                if (md < 32000) { p.x += mx * 0.004; p.y += my * 0.004; }
+                const pulled = mx * mx + my * my < 32000;
+                if (pulled) { p.x += mx * 0.008; p.y += my * 0.008; }
 
                 for (let j = i + 1; j < pts.length; j++) {
                     const q = pts[j];
-                    const dx = p.x - q.x, dy = p.y - q.y;
-                    const d = Math.sqrt(dx * dx + dy * dy);
-                    if (d < linkDist) {
-                        ctx.strokeStyle = `rgba(56,189,248,${(1 - d / linkDist) * 0.16})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-                    }
+                    const dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
+                    if (d2 >= max) continue;
+                    const path = lines[Math.min(LEVELS - 1, Math.floor((1 - Math.sqrt(d2) / linkDist) * LEVELS))];
+                    path.moveTo(p.x, p.y); path.lineTo(q.x, q.y);
                 }
-                ctx.fillStyle = md < 32000 ? "rgba(125,211,252,0.95)" : "rgba(56,189,248,0.55)";
-                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                const dot = pulled ? near : far;
+                dot.moveTo(p.x + p.r, p.y); dot.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             }
-            requestAnimationFrame(frame);
+            ctx.lineWidth = 1;
+            lines.forEach((path, k) => { ctx.strokeStyle = `rgba(56,189,248,${(k + 0.5) / LEVELS * 0.16})`; ctx.stroke(path); });
+            ctx.fillStyle = "rgba(56,189,248,0.55)"; ctx.fill(far);
+            ctx.fillStyle = "rgba(125,211,252,0.95)"; ctx.fill(near);
         }
 
         size();
@@ -97,8 +106,9 @@
             document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
         }
         document.addEventListener("visibilitychange", () => {
+            const was = running;
             running = !document.hidden;
-            if (running) requestAnimationFrame(frame);
+            if (running && !was) requestAnimationFrame(frame);
         });
         requestAnimationFrame(frame);
         requestAnimationFrame(() => canvas.classList.add("is-on"));
@@ -165,6 +175,12 @@
                 win.style.setProperty("--rx", "0deg");
             });
         });
+    }
+
+    /* ── Looping glows stop while nobody can see them ── */
+    if ("IntersectionObserver" in window) {
+        const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("is-offscreen", !e.isIntersecting)), { rootMargin: "120px" });
+        document.querySelectorAll(".ofd, .hm-hero, .ab-intro, .pj-feature-body, .pj-card").forEach(el => rest.observe(el));
     }
 
     /* ── Portrait parallax (About) ── */
@@ -241,11 +257,12 @@
             pill.style.setProperty("--ph", active.offsetHeight + "px");
         };
         tabs.forEach(t => t.addEventListener("click", () => {
-            tabs.forEach(b => { b.classList.toggle("is-active", b === t); b.setAttribute("aria-selected", b === t); });
+            tabs.forEach(b => { b.classList.toggle("is-active", b === t); b.setAttribute("aria-pressed", b === t); });
             place();
         }));
         window.addEventListener("resize", place);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+        /* a web font that arrives late changes the button widths */
+        if ("ResizeObserver" in window) tabs.forEach(t => new ResizeObserver(place).observe(t));
         place();
     });
 

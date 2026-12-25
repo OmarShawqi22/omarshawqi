@@ -52,7 +52,7 @@
       trackEvent("github_click");
     } else if (href.startsWith("mailto:")) {
       trackEvent("email_click");
-    } else if (href.includes("drive.google.com") && text.includes("cv")) {
+    } else if (href.includes("drive.google.com") && (text.includes("cv") || text.includes("سيرة") || text.includes("سيرتي"))) {
       trackEvent("cv_download", { label: link.textContent.trim() });
     }
   });
