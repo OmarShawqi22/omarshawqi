@@ -255,17 +255,18 @@
         }
 
         /* ---------- run only while someone can see it ---------- */
-        let running = false, raf = 0, last = 0, seen = true;
+        let running = false, raf = 0, last = 0, seen = true, ink = false;
         const step = now => {
             clock += Math.min((now - last) / 1000, 0.05); last = now;
             if (!fine) { m.tx = Math.sin(clock * 0.4) * 0.6; m.ty = Math.cos(clock * 0.31) * 0.4; }
             m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05; draw(clock); raf = requestAnimationFrame(step);
         };
-        const sync = () => { const want = seen && !document.hidden && !reduce; if (want && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(step); } else if (!want && running) { running = false; cancelAnimationFrame(raf); } };
+        const sync = () => { const want = seen && !ink && !document.hidden && !reduce; if (want && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(step); } else if (!want && running) { running = false; cancelAnimationFrame(raf); } };
         canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); running = false; cancelAnimationFrame(raf); fail(); });
         await rest(); if (reduce) clock = 30;
         resize(); theme(); stage.classList.add("gl-on");
         new ResizeObserver(resize).observe(canvas); addEventListener("themechange", theme);
+        addEventListener("inkstart", () => { ink = true; sync(); }); addEventListener("inkend", () => { ink = false; sync(); });
         new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(canvas); document.addEventListener("visibilitychange", sync); sync();
         canvas.still = (t, x = 0, y = 0) => { running = false; cancelAnimationFrame(raf); seen = false; clock = t; m.x = x; m.y = y; draw(t); }; // used by the tests to look at one moment
     }

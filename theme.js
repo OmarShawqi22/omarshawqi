@@ -24,6 +24,17 @@
         window.dispatchEvent(new CustomEvent('themechange', { detail: doc.dataset.theme }));
     };
 
+    // the ink pictures are fetched and decoded before they are needed, so the first switch does not wait for them
+    const inks = [];
+    const warm = () => {
+        if (inks.length || reduced || !document.startViewTransition) return;
+        ['ink-mask', 'ink-glow'].forEach(n => { const i = new Image(); i.src = `/images/ink/${n}.webp`; i.decode().catch(() => {}); inks.push(i); });
+    };
+    btn.addEventListener('pointerenter', warm, { once: true });
+    btn.addEventListener('focus', warm, { once: true });
+    window.addEventListener('load', () => setTimeout(warm, 2500), { once: true });
+
+    let current = null; // the switch now running; a new click cuts it short and starts from there
     btn.addEventListener('click', () => {
         if (reduced || !document.startViewTransition) {
             flip();
@@ -33,16 +44,41 @@
         const r = btn.getBoundingClientRect();
         const x = r.left + r.width / 2, y = r.top + r.height / 2;
         const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-        doc.style.setProperty('--ink-x', `${x}px`);
-        doc.style.setProperty('--ink-y', `${y}px`);
-        doc.style.setProperty('--ink-s', `${Math.ceil(reach / 0.25)}px`); // the ink is solid out to 25% of the mask
-        doc.classList.add('ink-switch');
+        const size = Math.ceil(reach / 0.25); // the ink is solid out to 25% of the mask
+        document.querySelectorAll('.ink-glow').forEach(g => g.remove());
         const glow = document.createElement('div');
         glow.className = 'ink-glow';
         glow.setAttribute('aria-hidden', 'true');
-        const vt = document.startViewTransition(() => { flip(); document.body.appendChild(glow); });
-        vt.ready.then(() => glow.classList.add('is-on')).catch(() => {});
-        vt.finished.finally(() => { glow.remove(); doc.classList.remove('ink-switch', 'theme-switching'); });
+        window.dispatchEvent(new Event('inkstart')); // the 3D scene rests while the ink spreads
+        const vt = document.startViewTransition(() => {
+            doc.style.setProperty('--ink-x', `${x}px`);
+            doc.style.setProperty('--ink-y', `${y}px`);
+            doc.style.setProperty('--ink-s', `${size}px`);
+            doc.style.setProperty('--ink-k', size / 700); // the glow is a 700px picture scaled up by the graphics card
+            doc.classList.add('ink-switch');
+            flip();
+            document.body.appendChild(glow);
+        });
+        current = vt;
+        vt.finished.finally(() => {
+            glow.remove();
+            if (current !== vt) return;
+            current = null;
+            doc.classList.remove('ink-switch', 'theme-switching');
+            window.dispatchEvent(new Event('inkend'));
+        });
     });
+    // The browser holds every press while a transition plays. Pressing anywhere ends it at once,
+    // and the press is handed to whatever is under the pointer, so nothing feels stuck.
+    let cut = false;
+    window.addEventListener('pointerdown', () => { cut = !!current; if (cut) current.skipTransition(); }, true);
+    window.addEventListener('click', e => {
+        if (!cut || !e.isTrusted) return;
+        cut = false;
+        if (e.target !== doc && e.target !== document.body) return; // it already reached a real element
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const hit = el && el.closest('a, button, input, textarea, select, label, summary');
+        if (hit) { hit.focus({ preventScroll: true }); hit.click(); }
+    }, true);
     sync();
 })();

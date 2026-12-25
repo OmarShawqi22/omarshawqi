@@ -71,7 +71,7 @@ AR = {
     ", with students in Yemen and Egypt": "، مع طلاب في اليمن ومصر",
     "Tell me what your business needs": "أخبرني بما يحتاجه عملك",
     "Write in Arabic or English. A few lines are enough to start.": "اكتب بالعربية أو الإنجليزية. بضعة أسطر تكفي للبداية.",
-    "Contact me": "تواصل معي", "About me": "عني",
+    "Contact me": "تواصل معي", "About me": "من أنا",
 
     "Where I've worked": "أين عملت", "All my experience": "كل خبراتي",
     "Sales and payments": "المبيعات والمدفوعات", "Front-end project": "مشروع واجهة موقع", "Marketing co-lead": "قيادة مشتركة للتسويق",
