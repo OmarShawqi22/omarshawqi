@@ -28,5 +28,6 @@ def orb(w, b, end):
     row = blur(a, b)[n // 2, n // 2:]
     return n, [(round(p), round(float(row[min(len(row) - 1, int(p / 100 * n / 2))]), 3)) for p in (0, 15, 30, 45, 60, 75, 88)]
 aurora([[56,189,248,.20],[13,111,199,.16],[14,165,233,.16],[56,189,248,.20]], 'glow-dark.webp')
-aurora([[15,175,247,.20],[11,95,171,.16],[12,142,200,.16],[15,175,247,.20]], 'glow-light.webp')
+# light mode sits on a pale page, so its colours are stronger and lean to violet on one side
+aurora([[40,170,245,.27],[99,102,241,.18],[14,165,233,.22],[40,170,245,.27]], 'glow-light.webp')
 for w, b, e in ((600,50,.65),(500,80,.68),(380,70,.68),(320,80,.68),(250,60,.68),(300,40,.68)): print(w, b, *orb(w, b, e))

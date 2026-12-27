@@ -94,7 +94,7 @@ html[data-theme="light"] body { background-color: #f2f7fd; }
 
 /* the brand blue doubles as text (dates, kickers, links, active nav): one deeper sky that reads on white
    and still carries white text on filled buttons */
-html[data-theme="light"] { --o-cyan: #0369a1; --cyan: #0369a1; --primary: #0369a1; --o-sky: #075985; }
+html[data-theme="light"] { --o-cyan: #035d90; --cyan: #035d90; --primary: #035d90; --o-sky: #075985; --o-ink-3: #45566d; --text-mute: #45566d; }
 html[data-theme="light"] nav ul li a.active,
 html[data-theme="light"] nav ul li a:hover { color: #0369a1; }
 html[data-theme="light"] nav ul li a::after { background: #0284c7; }
@@ -111,10 +111,18 @@ html[data-theme="light"] .cert-card:hover .cert-card-logo { box-shadow: 0 0 0 1p
 html[data-theme="light"] .only-light { display: block !important; }
 html[data-theme="light"] .only-dark { display: none !important; }
 
-html[data-theme="light"] .bg-animation .aurora-layer { background-image: url("images/glow-light.webp"); }
+/* the page behind everything: a pale sky with clear blue squares. The dark theme's "screen" blend
+   only brightens, so on a pale page it erased the colours; here they are painted normally. */
+html[data-theme="light"] .bg-animation { background: linear-gradient(200deg, #dff0ff 0%, #f6faff 45%, #eceffe 100%); }
+html[data-theme="light"] .bg-animation .aurora-layer { background-image: url("images/glow-light.webp"); mix-blend-mode: normal; }
+html[data-theme="light"] .bg-animation::before {
+    background-image: linear-gradient(rgba(2, 132, 199, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(2, 132, 199, 0.22) 1px, transparent 1px);
+    opacity: 1 !important; /* phones dim the squares in the dark theme */
+}
 
 /* readable small text and labels */
 html[data-theme="light"] .available-badge { color: #0d6b2e; text-shadow: none; }
+html[data-theme="light"] .xp-badge:not(.xp-badge--live):not(.xp-badge--done) { color: #2b1d03; background: linear-gradient(135deg, #f7e08c 0%, #e2b850 45%, #d3a03a 100%); }
 html[data-theme="light"] .pj-tag--founder { color: #2b1d03; background: linear-gradient(135deg, #f7e08c 0%, #e2b850 45%, #d3a03a 100%); }
 html[data-theme="light"] .pj-tag--founder i { color: #5a3d05; }
 html[data-theme="light"] .hire-me-btn { background: linear-gradient(135deg, #c2410c, #dc2626); color: #fff; }
