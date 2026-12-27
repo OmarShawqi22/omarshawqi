@@ -57,6 +57,11 @@ nav ul li a.active::after { width: 100%; }
 }
 #o-stars.is-on { opacity: 1; }
 
+/* the 3D tiles (bg3d.js) fade in over the drawn background, which then switches off */
+.bg3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
+.bg3d.is-on { opacity: 1; }
+html.bg3d-on .bg-animation::before, html.bg3d-on .bg-animation::after, html.bg3d-on .aurora-layer { display: none; }
+
 :where(body) :focus-visible {
     outline: 2px solid var(--o-cyan);
     outline-offset: 3px;

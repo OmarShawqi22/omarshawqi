@@ -128,7 +128,7 @@ window.addEventListener("load", function () {
 
 function injectBgOrbs() {
     const bg = document.querySelector(".bg-animation");
-    if (!bg) return;
+    if (!bg || document.documentElement.classList.contains("has-bg3d")) return; // bg3d.js draws the background
 
     // Soft orbs. The stops include the softness a live blur used to add (tools/bake_glow.py).
     const soft = (rgb, alpha, peak) => [[0, 1], [15, .88], [30, .59], [45, .29], [60, .1], [75, .02], [100, 0]]

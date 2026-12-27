@@ -27,8 +27,9 @@
     }
 
     /* ── Particle constellation background ── */
+    // (only where bg3d.js cannot run)
     (function stars() {
-        if (reduce) return;
+        if (reduce || root.classList.contains("has-bg3d")) return;
         const bg = document.querySelector(".bg-animation");
         const canvas = document.createElement("canvas");
         canvas.id = "o-stars";
