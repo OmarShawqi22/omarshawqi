@@ -105,11 +105,15 @@
             window.addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
             document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
         }
-        document.addEventListener("visibilitychange", () => {
+        let resting = false; // while the theme changes
+        const wake = () => {
             const was = running;
-            running = !document.hidden;
+            running = !document.hidden && !resting;
             if (running && !was) requestAnimationFrame(frame);
-        });
+        };
+        document.addEventListener("visibilitychange", wake);
+        window.addEventListener("inkstart", () => { resting = true; wake(); });
+        window.addEventListener("inkend", () => { resting = false; wake(); });
         requestAnimationFrame(frame);
         requestAnimationFrame(() => canvas.classList.add("is-on"));
     })();

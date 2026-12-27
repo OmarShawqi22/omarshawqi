@@ -1,7 +1,10 @@
 /* Dark / light theme switch.
-   The new theme spreads out from the toggle like ink in water, with a glowing rim (View Transitions),
-   the same effect as orafdev.tech. Browsers without View Transitions, and reduced-motion users,
-   get an instant switch. The saved choice is applied in <head> before the page paints. */
+   Computers: the new theme spreads out from the toggle like ink in water, with a glowing rim
+   (View Transitions), the same effect as orafdev.tech.
+   Phones, tablets and browsers without View Transitions: a sky rises over the page with the sun or
+   the moon, the colours change behind it, and it lifts away. Only transforms move, so the graphics
+   card does all the work and the slow part (recolouring the page) is never seen.
+   Reduced-motion users get an instant switch. The saved choice is applied in <head> before the page paints. */
 (function () {
     const doc = document.documentElement;
     const tx = s => (window.AR_TEXT && AR_TEXT[s]) || s;
@@ -9,6 +12,8 @@
     if (!btn) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const meta = document.querySelector('meta[name="theme-color"]');
+    const small = window.matchMedia('(pointer: coarse), (max-width: 900px)');
+    const useInk = () => !!document.startViewTransition && !small.matches;
 
     const sync = () => {
         const light = doc.dataset.theme === 'light';
@@ -27,15 +32,49 @@
     // the ink pictures are fetched and decoded before they are needed, so the first switch does not wait for them
     const inks = [];
     const warm = () => {
-        if (inks.length || reduced || !document.startViewTransition) return;
+        if (inks.length || reduced || !useInk()) return;
         ['ink-mask', 'ink-glow'].forEach(n => { const i = new Image(); i.src = `/images/ink/${n}.webp`; i.decode().catch(() => {}); inks.push(i); });
     };
     btn.addEventListener('pointerenter', warm, { once: true });
     btn.addEventListener('focus', warm, { once: true });
     window.addEventListener('load', () => setTimeout(warm, 2500), { once: true });
 
+    /* ---- the sky (phones) ---- */
+    const RAYS = Array.from({ length: 12 }, (_, i) => `<path d="M100 14v20" transform="rotate(${i * 30} 100 100)"/>`).join('');
+    const SUN = `<svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#f59e0b" stroke-width="7" stroke-linecap="round">${RAYS}</g><circle cx="100" cy="100" r="50" fill="#fbbf24"/><circle cx="100" cy="100" r="40" fill="#fcd34d"/></svg>`;
+    const MOON = '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M126 36a70 70 0 1 0 38 92 56 56 0 0 1-38-92z" fill="#dbeafe"/><g fill="#a9c8ee"><circle cx="72" cy="92" r="9"/><circle cx="94" cy="134" r="12"/><circle cx="64" cy="124" r="5"/></g></svg>';
+    const frames = n => new Promise(done => { const f = () => n-- ? requestAnimationFrame(f) : done(); f(); });
+    let busy = false;
+    const sky = async () => {
+        if (busy) return;
+        busy = true;
+        const day = doc.dataset.theme !== 'light';
+        const el = document.createElement('div');
+        el.className = 'sky ' + (day ? 'sky--day' : 'sky--night');
+        el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = `<div class="sky-orb">${day ? SUN : MOON}</div>`;
+        window.dispatchEvent(new Event('inkstart')); // the 3D scene and the stars rest
+        try {
+            document.body.appendChild(el);
+            // the orb takes longer than the sky, so something still moves while the page recolours behind it
+            el.firstChild.animate([{ transform: 'translateY(45vh) rotate(-70deg) scale(.5)' }, { transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.2, .8, .3, 1)', fill: 'backwards' });
+            await el.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.3, .6, .3, 1)', fill: 'both' }).finished;
+            flip();
+            await frames(2);
+            doc.classList.remove('theme-switching');
+            await frames(2);
+            await new Promise(r => setTimeout(r, 160)); // a beat to see the sun or the moon
+            await el.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], { duration: 460, easing: 'cubic-bezier(.6, 0, .5, 1)', fill: 'both' }).finished;
+        } finally {
+            el.remove();
+            busy = false;
+            window.dispatchEvent(new Event('inkend'));
+        }
+    };
+
     let current = null; // the switch now running; a new click cuts it short and starts from there
     btn.addEventListener('click', () => {
+        if (!reduced && !useInk() && btn.animate) { sky(); return; }
         if (reduced || !document.startViewTransition) {
             flip();
             requestAnimationFrame(() => requestAnimationFrame(() => doc.classList.remove('theme-switching')));
