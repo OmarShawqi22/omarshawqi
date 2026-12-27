@@ -114,7 +114,7 @@ html[data-theme="light"] .only-dark { display: none !important; }
 /* the page behind everything: a pale sky with clear blue squares. The dark theme's "screen" blend
    only brightens, so on a pale page it erased the colours; here they are painted normally. */
 html[data-theme="light"] .bg-animation { background: linear-gradient(200deg, #dff0ff 0%, #f6faff 45%, #eceffe 100%); }
-html[data-theme="light"] .bg-animation .aurora-layer { background-image: url("images/glow-light.webp"); mix-blend-mode: normal; }
+html[data-theme="light"] .bg-animation .aurora-layer { background-image: url("images/glow-light.webp?v=2"); mix-blend-mode: normal; }
 html[data-theme="light"] .bg-animation::before {
     background-image: linear-gradient(rgba(2, 132, 199, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(2, 132, 199, 0.22) 1px, transparent 1px);
     opacity: 1 !important; /* phones dim the squares in the dark theme */

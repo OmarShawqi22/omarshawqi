@@ -1,10 +1,10 @@
 # Builds the Arabic pages (ar/*.html) from the English ones, plus ar/text.js (the Arabic strings script.js needs)
 # and sitemap.xml. The Arabic wording lives in tools/ar_text.py.
 #
-#   python tools/build_ar.py        (from the repo root, after ANY change to a page, to script.js or to ar_text.py)
+#   python tools/build_ar.py        (from the repo root, after ANY change to a page, a style, a script or ar_text.py; run it last, just before publishing)
 #
 # Do not edit the files in ar/ by hand. The script stops with a list when an English text has no Arabic version.
-import html, io, json, os, re, sys
+import hashlib, html, io, json, os, re, sys
 from urllib.parse import quote, unquote
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -17,7 +17,17 @@ missing = {}
 
 
 def read(f):
-    return io.open(f, encoding='utf-8').read().replace('\r\n', '\n')
+    t = io.open(f, encoding='utf-8').read().replace('\r\n', '\n')
+    return re.sub(r'(\.(?:css|js))\?v=[0-9a-f]{8}', r'\1', t) if f.endswith('.html') else t
+
+
+def stamp(f):
+    """Every page asks for its styles and scripts by a short mark of their content (theme.css?v=1a2b3c4d),
+    so a published change shows at once instead of waiting for the browser to forget the old file."""
+    def mark(m):
+        name = m[2].lstrip('/') if m[2].startswith('/') else os.path.normpath(os.path.join(os.path.dirname(f), m[2])).replace('\\', '/')
+        return f'{m[1]}{m[2]}?v={hashlib.sha1(read(name).encode()).hexdigest()[:8]}"'
+    write(f, re.sub(r'((?:href|src)=")((?!https?:)[^"?]+\.(?:css|js))"', mark, read(f)))
 
 
 def write(f, t):
@@ -140,6 +150,8 @@ os.makedirs('ar', exist_ok=True)
 for f, t in built.items():
     write('ar/' + f, t)
 write('ar/text.js', '/* Written by tools/build_ar.py: the Arabic strings the scripts use. Do not edit by hand. */\nwindow.AR_TEXT = ' + json.dumps(words, ensure_ascii=False, indent=1) + ';\n')
+for f in PAGES + ['404.html'] + ['ar/' + f for f in PAGES]:
+    stamp(f)
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + ''.join(f'  <url><loc>{url(f, a)}</loc></url>\n' for a in (False, True) for f in PAGES) + '</urlset>\n')
 print('ar/:', len(built), 'pages,', len(words), 'script strings')
