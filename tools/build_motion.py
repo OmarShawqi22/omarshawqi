@@ -28,9 +28,12 @@ FILMS = [
  dict(id='abubakr', src='/media/abubakr.mp4', name=('أبو بكر للنجارة والديكور','Abu Bakr'), c=('#38210f','#fdeedd','#f4b740'), dur=59.8, place=('نجارة وديكور، صنعاء، اليمن', 'Carpentry and interiors, Sana’a, Yemen'),
   t=('ورشة تظهر كأنها معرض.','A workshop shown as a showroom.'),
   d=('صور الأعمال الجاهزة في جولة واحدة بإضاءة دافئة.', 'Photos of finished work, as one walk in warm light.'), at=[1,15,20,25,30,40]),
- dict(id='orafdev-3d', name=('ORAFDEV','ORAFDEV'), own=1, c=('#2438e8','#ffffff','#7ff0ff'), dur=16.7, place=('تطوير ويب، أونلاين', 'Web development, online'),
-  t=('ثلاثي الأبعاد، وعلى الإيقاع.','Built in 3D, cut to the beat.'),
-  d=('زجاج وكروم وكلمات تتحرّك مع كل ضربة.', 'Glass, chrome and type that move on every beat.'), at=[1.4,3,5.6,8.3,9.7,14]),
+ dict(id='orafdev-motion', src='/media/orafdev-motion.mp4', name=('ORAFDEV','ORAFDEV'), own=1, c=('#2438e8','#ffffff','#7ff0ff'), dur=20, place=('تطوير ويب، أونلاين', 'Web development, online'),
+  t=('كل كلمة على الإيقاع.','Every word on the beat.'),
+  d=('مكعبات وجسيمات وكلمات تتحرّك مع كل ضربة.', 'Cubes, particles and type that move on every beat.'), at=[3,4.5,9.9,11.6,14.2,17.6]),
+ dict(id='orafdev-explainer', name=('ORAFDEV','ORAFDEV'), own=1, c=('#0a1030','#eaf0ff','#4cc3ff'), dur=29.3, place=('تطوير ويب، أونلاين', 'Web development, online'),
+  t=('كل الخدمات في نصف دقيقة.','Every service in half a minute.'),
+  d=('فيديو شرح بصوت عربي، من الفكرة إلى الإطلاق.', 'An explainer with an Arabic voice, from idea to launch.'), at=[1.4,8.5,11.4,17.4,23.9,28.4]),
  dict(id='orafdev-process', name=('ORAFDEV','ORAFDEV'), own=1, c=('#e9ebf2','#12141c','#2438e8'), dur=17.8, place=('تطوير ويب، أونلاين', 'Web development, online'),
   t=('ست مراحل في دفتر واحد.','Six stages in one notebook.'),
   d=('خط يد وقلم أحمر يشرحان مراحل المشروع.', 'Handwriting and a red pen explain how a project runs.'), at=[1.5,4.4,7.4,8.9,10.4,15]),
@@ -100,6 +103,8 @@ def build(L):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" media="(pointer: coarse)" content="#c9c9f1">
 <meta name="theme-color" content="#c9bdff">
 <link rel="canonical" href="{SITE}/motion/{_('', 'en/')}">
 <link rel="alternate" hreflang="ar" href="{SITE}/motion/">

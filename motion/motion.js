@@ -5,7 +5,7 @@
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const root = document.documentElement;
-    const FILMS = ["lavish", "topchef", "mehal", "binbajash", "honey", "himma", "abubakr", "orafdev-3d"];
+    const FILMS = ["lavish", "topchef", "mehal", "binbajash", "honey", "himma", "abubakr", "orafdev-motion"];
 
     /* ---------- headline ----------
        English: every letter has its own width, and the line always keeps its length.
@@ -93,7 +93,7 @@
         gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
-        gl.uniform3f(U.fog, .788, .741, 1);
+        gl.uniform3f(U.fog, ...getComputedStyle(root).getPropertyValue("--lilac").match(/\w\w/g).map(x => parseInt(x, 16) / 255));
 
         let w = 0, h = 0, cz = 0, cy = .34, tilt = 0, foc = 0, rot = 0, vel = 0, up = 0, ready = false, seen = true, drag = null, last = 0, dead = false;
         const size = () => {
