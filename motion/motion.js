@@ -201,14 +201,6 @@
     }), { threshold: [0, .19, .2, .56, .8] });
     players.forEach(p => seeFilm.observe(p.v));
 
-    /* ---------- Kivo's eye follows the pointer ---------- */
-    const eye = $(".pupil");
-    if (eye) {
-        const svg = eye.ownerSVGElement; let ex = 0, ey = 0;
-        const look = e => { const b = svg.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return; const cx = b.left + b.width * .826, cy = b.top + b.height * .58, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 15; ex = dx / d * k - 11; ey = dy / d * k + 9; eye.style.transform = `translate(${ex.toFixed(1)}px,${ey.toFixed(1)}px)`; };
-        eye.style.transition = "transform .18s ease-out"; addEventListener("pointermove", look, { passive: true }); addEventListener("pointerdown", look, { passive: true });
-    }
-
     // the phone's back button and Escape leave the big film
     addEventListener("popstate", () => players.some(p => p.shut()));
     addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("still")) history.back(); });
@@ -217,7 +209,7 @@
     const NAMES = ["aria-label", "alt", "href", "lang", "hreflang", "dir", "data-name", "data-play", "data-pause", "data-sound"], pages = {};
     const page = u => pages[u] ||= fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => new DOMParser().parseFromString(t, "text/html")).catch(e => { delete pages[u]; throw e; });
     const swap = doc => {
-        const y = innerHeight * .4, at = scrollY < 60 ? null : $$("header.hero, .index, .about, .film, .concept, .piece, .services, .steps, footer").find(s => { const b = s.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
+        const y = innerHeight * .4, at = scrollY < 60 ? null : $$("header.hero, .index, .film, .concept, .piece, .services, .steps, footer").find(s => { const b = s.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
         const b0 = at?.getBoundingClientRect(), part = at && (y - b0.top) / b0.height;
         const A = $$("[data-i]"), B = $$("[data-i]", doc); A.forEach((n, i) => { if (n.innerHTML !== B[i].innerHTML) n.innerHTML = B[i].innerHTML; });
         const C = $$("[data-a]"), D = $$("[data-a]", doc); C.forEach((n, i) => { for (const k of NAMES) if (D[i].hasAttribute(k)) n.setAttribute(k, D[i].getAttribute(k)); });

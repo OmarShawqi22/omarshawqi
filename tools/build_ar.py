@@ -56,8 +56,6 @@ def address(v):
     """Pages lead to their Arabic versions; files are shared with the English site, one folder up."""
     if v.startswith('https://orafdev.tech'):           # the studio's site has Arabic pages too
         return v.replace('https://orafdev.tech', 'https://orafdev.tech/ar', 1) + ('/' if v == 'https://orafdev.tech' else '')
-    if v == '/motion/en/':                             # the motion portfolio: Arabic is its main page
-        return '/motion/'
     if v.startswith('https://wa.me/') and '?text=' in v:  # the ready-made WhatsApp message, in Arabic
         base, msg = v.split('?text=')
         return base + '?text=' + quote(tr(unquote(msg), 'WhatsApp message'), safe='')
