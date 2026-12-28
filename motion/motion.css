@@ -1,7 +1,7 @@
 /* Motion and graphic design portfolio, a standalone page. Lilac is the neutral ground; each client section brings its own colours. */
 :root { --lilac: #c9bdff; --plum: #1c0f3a; --paper: #f3f0ff; --tang: #ff5b2e; --pad: clamp(20px, 4.4vw, 72px); --sec: clamp(56px, 7vw, 112px); --gap: clamp(28px, 3.6vw, 56px); --round: clamp(14px, 1.4vw, 22px); --big: clamp(2.1rem, 5vw, 4.6rem); --mid: clamp(1.8rem, 3.7vw, 3.6rem); --show: "Anybody", "Arial Black", sans-serif; --text: "Alexandria", system-ui, "Segoe UI", sans-serif; }
-/* phone screens push this lilac towards pink, so they get a calmer one with as much green as red */
-@media (pointer: coarse) { :root { --lilac: #c9c9f1; --paper: #f2f2fb; } }
+/* phone screens push this lilac towards pink, so they get a cool light grey with more green than red */
+@media (pointer: coarse), (max-width: 760px) { :root { --lilac: #cdd2e4; --paper: #f1f3f8; } }
 html { color-scheme: only light; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }

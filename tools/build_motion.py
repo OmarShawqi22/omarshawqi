@@ -104,7 +104,7 @@ def build(L):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" media="(pointer: coarse)" content="#c9c9f1">
+<meta name="theme-color" media="(pointer: coarse), (max-width: 760px)" content="#cdd2e4">
 <meta name="theme-color" content="#c9bdff">
 <link rel="canonical" href="{SITE}/motion/{_('', 'en/')}">
 <link rel="alternate" hreflang="ar" href="{SITE}/motion/">
