@@ -4,17 +4,36 @@
     const light = !!(navigator.connection && navigator.connection.saveData);
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-    const FILMS = [["lavish", "Lavish Perfumes"], ["topchef", "Top Chef"], ["mehal", "Mehal"], ["binbajash", "Bin Bajash"], ["honey", "Zuhoor Al-Tabiah"], ["himma", "Himmat Mu’mina Academy"], ["abubakr", "Abu Bakr"], ["orafdev-3d", "ORAFDEV"]];
+    const root = document.documentElement;
+    const FILMS = ["lavish", "topchef", "mehal", "binbajash", "honey", "himma", "abubakr", "orafdev-3d"];
 
-    /* ---------- headline: every letter has its own width, and the line always keeps its length ---------- */
-    const lines = $$("h1 > span").map(s => {
-        const L = [...s.textContent].map(c => { const i = document.createElement("i"); i.textContent = c; if (c === " ") i.className = "sp"; return i; });
-        s.replaceChildren(...L); return L;
-    });
-    let px = -1, near = 0;
+    /* ---------- headline ----------
+       English: every letter has its own width, and the line always keeps its length.
+       Arabic: the joins between letters stretch (kashida); what one join gains the other gives back. Only transforms, so it is cheap. */
+    const h1 = $("h1");
+    let lines = [], px = -1, near = 0;
+    const head = () => {
+        lines = $$("h1 > span").map(s => {
+            if (!s.querySelector(".k")) {
+                const L = [...s.textContent].map(c => { const i = document.createElement("i"); i.textContent = c; if (c === " ") i.className = "sp"; return i; });
+                s.replaceChildren(...L); return { L };
+            }
+            const [a, m, b] = [s.children[1], s.children[2], s.children[3]]; return { a, m, b, w: a.offsetWidth };
+        });
+    };
+    head(); document.fonts?.ready.then(head); addEventListener("resize", head);
+    const touch = matchMedia("(pointer: coarse)").matches; let beat = 0;
     const type = t => {
+        beat++;
         for (let r = 0; r < lines.length; r++) {
-            const L = lines[r], n = L.length, w = []; let sum = 0;
+            const l = lines[r];
+            if (l.a) {
+                const d = clamp(.62 * Math.sin(t * 1.15 + r * 1.9) + near * (px - .5) * 1.1, -.72, .72);
+                l.a.style.transform = `scaleX(${(1 + d).toFixed(4)})`; l.m.style.transform = `translateX(${(-l.w * d).toFixed(2)}px)`; l.b.style.transform = `translateX(${(-l.w * d).toFixed(2)}px) scaleX(${(1 - d).toFixed(4)})`;
+                continue;
+            }
+            if (touch && beat % 4 !== r * 2) continue; // re-drawing letters is the costly part: a phone does one line at a time
+            const L = l.L, n = L.length, w = []; let sum = 0;
             for (let i = 0; i < n; i++) {
                 const x = (i + .5) / n, wave = Math.sin(x * 5.2 - t * 1.15 + r * 1.9), pull = near * Math.exp(-Math.pow((x - px) / .17, 2)) * 2.4;
                 w[i] = Math.exp((wave + pull) * .55); sum += w[i];
@@ -24,10 +43,10 @@
     };
 
     /* ---------- drum: one video holds all eight films, one draw puts them on a turning cylinder ---------- */
-    const box = $("[data-drum]"), canvas = $("canvas", box), label = $(".now b");
+    const box = $("[data-drum]"), canvas = $("canvas", box), label = $(".now b"); let front = -1;
     const N = 16, GAP = .055, W = .5625, R = N * (W + GAP) / (2 * Math.PI), STEP = 2 * Math.PI / N, HALF = STEP * W / (W + GAP) / 2;
-    const go = i => { const s = document.getElementById(FILMS[i][0]); s.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
-    const flat = () => { const d = document.createElement("div"); d.className = "flat"; for (const [id] of FILMS.slice(0, 5)) { const im = new Image(); im.src = `films/${id}.webp`; im.alt = ""; d.append(im); } canvas.replaceWith(d); $(".now").remove(); };
+    const go = i => { const s = document.getElementById(FILMS[i]); s.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+    const flat = () => { const d = document.createElement("div"); d.className = "flat"; for (const id of FILMS.slice(0, 5)) { const im = new Image(); im.src = `/motion/films/${id}.webp`; im.alt = ""; d.append(im); } canvas.replaceWith(d); $(".now").remove(); };
 
     const drum = async () => {
         const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
@@ -76,7 +95,7 @@
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
         gl.uniform3f(U.fog, .788, .741, 1);
 
-        let w = 0, h = 0, cz = 0, cy = .34, tilt = 0, foc = 0, rot = 0, vel = 0, up = 0, ready = false, seen = true, drag = null, front = -1, last = 0, dead = false;
+        let w = 0, h = 0, cz = 0, cy = .34, tilt = 0, foc = 0, rot = 0, vel = 0, up = 0, ready = false, seen = true, drag = null, last = 0, dead = false;
         const size = () => {
             const b = box.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.75); w = b.width; h = b.height; canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); gl.viewport(0, 0, canvas.width, canvas.height);
             // the front film takes a fixed share of the height; the camera stays close so the ring bends strongly
@@ -94,7 +113,7 @@
             gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U.rot, rot); gl.uniform1f(U.speed, clamp(vel * .012, -.05, .05)); gl.uniform1f(U.up, up);
             gl.uniform1f(U.flip, 1); gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, v.length / 3);
             gl.uniform1f(U.flip, 0); gl.cullFace(gl.FRONT); gl.drawArrays(gl.TRIANGLES, 0, v.length / 3); gl.cullFace(gl.BACK); gl.drawArrays(gl.TRIANGLES, 0, v.length / 3);
-            const f = ((Math.round(-rot / STEP) % 8) + 8) % 8; if (f !== front) { front = f; label.textContent = FILMS[f][1]; }
+            const f = ((Math.round(-rot / STEP) % 8) + 8) % 8; if (f !== front) { front = f; label.textContent = document.getElementById(FILMS[f]).dataset.name; }
         };
         const put = src => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
         const vid = document.createElement("video"); vid.muted = vid.loop = vid.playsInline = true; vid.preload = "auto";
@@ -116,8 +135,8 @@
             put(still); ready = true; size();
             if (reduce) { up = 1; rot = -STEP * .0; draw(); return; }
             vel = -5.2; // it arrives spinning and settles
-            if (!light) { const start = () => { vid.src = "drum.mp4"; vid.play().then(() => vid.requestVideoFrameCallback && tick()).catch(() => { }); }; document.readyState === "complete" ? start() : addEventListener("load", start, { once: true }); }
-        }; still.onerror = flat; still.src = "drum.webp";
+            if (!light) { const start = () => { vid.src = "/motion/drum.mp4"; vid.play().then(() => vid.requestVideoFrameCallback && tick()).catch(() => { }); }; document.readyState === "complete" ? start() : addEventListener("load", start, { once: true }); }
+        }; still.onerror = flat; still.src = "/motion/drum.webp";
 
         size(); new ResizeObserver(() => { size(); if (reduce && ready) draw(); }).observe(box);
         new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen) { if (vid.src && !reduce) vid.play().catch(() => { }); if (!was) wake(); } else vid.pause(); }).observe($(".hero"));
@@ -134,7 +153,6 @@
         let sy = scrollY; addEventListener("scroll", () => { if (seen && !drag) vel -= clamp((scrollY - sy) * .012, -1.2, 1.2); sy = scrollY; }, { passive: true });
         wake();
     };
-    const h1 = $("h1");
     h1.addEventListener("pointermove", e => { if (e.pointerType === "mouse") { const b = h1.getBoundingClientRect(); px = (e.clientX - b.left) / b.width; near = 1; } });
     h1.addEventListener("pointerleave", () => { near = 0; });
     // the words come first: starting the graphics card can take half a second in a freshly opened browser
@@ -146,20 +164,38 @@
     const players = $$(".screen").map(fig => {
         const v = $("video", fig), big = $(".big", fig), txt = $("span", big), sec = fig.closest("section"), marks = $$(".strip button", sec).map(b => [+b.dataset.t, $("i", b)]), dur = +fig.dataset.dur;
         const p = { v, big, loud: false, held: false };
-        const paint = () => { txt.textContent = !p.loud ? "Play with sound" : v.paused ? "Play" : "Pause"; $("path", big).setAttribute("d", p.loud && !v.paused ? "M6 5h4v14H6zM14 5h4v14h-4z" : "M7 4.5v15l12.5-7.5z"); };
+        const isFull = () => document.fullscreenElement === v || document.webkitFullscreenElement === v || v.webkitDisplayingFullscreen;
+        const paint = () => { const W = document.body.dataset; txt.textContent = !p.loud ? W.sound : v.paused ? W.play : W.pause; $("path", big).setAttribute("d", p.loud && !v.paused ? "M6 5h4v14H6zM14 5h4v14h-4z" : "M7 4.5v15l12.5-7.5z"); };
         const bar = () => { const t = v.currentTime; marks.forEach(([a, i], k) => { const b = k + 1 < marks.length ? marks[k + 1][0] : dur; i.style.setProperty("--p", clamp((t - a) / (b - a)).toFixed(3)); }); };
         p.hush = () => { if (p.loud) { p.loud = false; v.muted = true; paint(); } };
         const loud = at => { players.forEach(o => { if (o !== p) { o.hush(); o.v.pause(); } }); if (!p.loud) { p.loud = true; v.muted = false; if (at === undefined) v.currentTime = 0; } p.held = false; v.play().catch(() => { }); };
         const press = () => { if (p.loud && !v.paused) { p.held = true; v.pause(); } else loud(p.loud ? v.currentTime : undefined); };
-        big.addEventListener("click", press); v.addEventListener("click", press);
+        big.addEventListener("click", press);
+        // a press on the film fills the screen, with sound; leaving it brings the page back as it was.
+        // Some browsers refuse (the ones inside Instagram and other apps), so there the film fills the page itself.
+        const small = $(".full", fig), hold = $(".holder", fig);
+        const fill = on => { hold.classList.toggle("fill", on); root.classList.toggle("still", on); v.controls = on; if (on) { history.pushState({ film: 1 }, ""); small.focus({ preventScroll: true }); } paint(); };
+        p.shut = () => { if (hold.classList.contains("fill")) { fill(false); return true; } };
+        const grow = () => {
+            if (isFull() || hold.classList.contains("fill")) return;
+            if (!p.loud || v.paused) loud(p.loud ? v.currentTime : undefined);
+            const ask = v.requestFullscreen || v.webkitRequestFullscreen;
+            if (ask) { v.controls = true; const r = ask.call(v); r?.catch?.(() => fill(true)); }
+            else if (v.webkitEnterFullscreen && v.readyState) { try { v.webkitEnterFullscreen(); } catch { fill(true); } }
+            else fill(true);
+        };
+        const back = () => { if (!isFull() && !hold.classList.contains("fill")) { v.controls = false; paint(); } };
+        v.addEventListener("click", grow); small.addEventListener("click", () => { hold.classList.contains("fill") ? history.back() : grow(); });
+        for (const n of ["fullscreenchange", "webkitfullscreenchange", "webkitendfullscreen"]) v.addEventListener(n, back);
         for (const b of $$(".strip button", sec)) b.addEventListener("click", () => { const t = +b.dataset.t, seek = () => { v.currentTime = t; bar(); }; v.readyState ? seek() : v.addEventListener("loadedmetadata", seek, { once: true }); loud(t); });
         for (const n of ["play", "pause", "volumechange"]) v.addEventListener(n, paint);
         v.addEventListener("timeupdate", bar); v.addEventListener("ended", () => { p.hush(); if (!reduce) { v.currentTime = 0; v.play().catch(() => { }); } });
-        return p;
+        p.paint = paint; paint(); return p;
     });
     // the film in view plays silently; leaving it stops it
     const seeFilm = new IntersectionObserver(L => L.forEach(e => {
         const p = players.find(q => q.v === e.target), other = players.some(o => o !== p && o.loud && !o.v.paused);
+        if (document.fullscreenElement || root.classList.contains("still")) return;
         if (e.intersectionRatio > .55) { if (!reduce && !light && !p.held && !other && p.v.paused) p.v.play().catch(() => { }); }
         else if (e.intersectionRatio < .2) { p.v.pause(); p.hush(); p.held = false; }
     }), { threshold: [0, .19, .2, .56, .8] });
@@ -172,6 +208,36 @@
         const look = e => { const b = svg.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return; const cx = b.left + b.width * .826, cy = b.top + b.height * .58, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160) * 15; ex = dx / d * k - 11; ey = dy / d * k + 9; eye.style.transform = `translate(${ex.toFixed(1)}px,${ey.toFixed(1)}px)`; };
         eye.style.transition = "transform .18s ease-out"; addEventListener("pointermove", look, { passive: true }); addEventListener("pointerdown", look, { passive: true });
     }
+
+    // the phone's back button and Escape leave the big film
+    addEventListener("popstate", () => players.some(p => p.shut()));
+    addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("still")) history.back(); });
+
+    /* ---------- the other language, in place: no reload, the reader stays on the same spot and the film keeps playing ---------- */
+    const NAMES = ["aria-label", "alt", "href", "lang", "hreflang", "dir", "data-name", "data-play", "data-pause", "data-sound"], pages = {};
+    const page = u => pages[u] ||= fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => new DOMParser().parseFromString(t, "text/html")).catch(e => { delete pages[u]; throw e; });
+    const swap = doc => {
+        const y = innerHeight * .4, at = scrollY < 60 ? null : $$("header.hero, .index, .about, .film, .concept, .piece, .services, .steps, footer").find(s => { const b = s.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
+        const b0 = at?.getBoundingClientRect(), part = at && (y - b0.top) / b0.height;
+        const A = $$("[data-i]"), B = $$("[data-i]", doc); A.forEach((n, i) => { if (n.innerHTML !== B[i].innerHTML) n.innerHTML = B[i].innerHTML; });
+        const C = $$("[data-a]"), D = $$("[data-a]", doc); C.forEach((n, i) => { for (const k of NAMES) if (D[i].hasAttribute(k)) n.setAttribute(k, D[i].getAttribute(k)); });
+        root.lang = doc.documentElement.lang; root.dir = doc.documentElement.dir; document.title = doc.title;
+        head(); front = -1; if (reduce) label.textContent = ""; players.forEach(p => p.paint());
+        if (at) { const b = at.getBoundingClientRect(); scrollTo({ top: scrollY + b.top + part * b.height - y, behavior: "instant" }); }
+        dispatchEvent(new Event("languagechanged"));
+    };
+    let busy = false;
+    const turn = async (e, a) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); if (busy) return; busy = true; const u = a.getAttribute("href");
+        try {
+            const doc = await page(u), en = doc.documentElement.lang === "en";
+            await Promise.race([Promise.all([document.fonts.load(en ? '900 40px "Anybody"' : '900 40px "Alexandria"', en ? "brands" : "علامتك"), document.fonts.load('400 16px "Alexandria"', en ? "brands" : "علامتك")]), new Promise(r => setTimeout(r, 1200))]);
+            if (document.startViewTransition && !reduce) await document.startViewTransition(() => swap(doc)).finished; else swap(doc);
+            history.replaceState(null, "", u);
+        } catch { location.href = u; }
+        busy = false;
+    };
+    for (const a of $$("[data-lang]")) { a.addEventListener("click", e => turn(e, a)); for (const n of ["pointerenter", "touchstart", "focus"]) a.addEventListener(n, () => page(a.getAttribute("href")).catch(() => { }), { passive: true }); }
 
     /* ---------- enlarge a poster ---------- */
     const zoom = $(".zoom"), zi = $("img", zoom);

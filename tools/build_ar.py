@@ -56,6 +56,8 @@ def address(v):
     """Pages lead to their Arabic versions; files are shared with the English site, one folder up."""
     if v.startswith('https://orafdev.tech'):           # the studio's site has Arabic pages too
         return v.replace('https://orafdev.tech', 'https://orafdev.tech/ar', 1) + ('/' if v == 'https://orafdev.tech' else '')
+    if v == '/motion/en/':                             # the motion portfolio: Arabic is its main page
+        return '/motion/'
     if v.startswith('https://wa.me/') and '?text=' in v:  # the ready-made WhatsApp message, in Arabic
         base, msg = v.split('?text=')
         return base + '?text=' + quote(tr(unquote(msg), 'WhatsApp message'), safe='')
@@ -153,5 +155,6 @@ write('ar/text.js', '/* Written by tools/build_ar.py: the Arabic strings the scr
 for f in PAGES + ['404.html'] + ['ar/' + f for f in PAGES]:
     stamp(f)
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + ''.join(f'  <url><loc>{url(f, a)}</loc></url>\n' for a in (False, True) for f in PAGES) + '</urlset>\n')
+      + ''.join(f'  <url><loc>{url(f, a)}</loc></url>\n' for a in (False, True) for f in PAGES)
+      + ''.join(f'  <url><loc>{SITE}/motion/{p}</loc></url>\n' for p in ('', 'en/')) + '</urlset>\n')
 print('ar/:', len(built), 'pages,', len(words), 'script strings')

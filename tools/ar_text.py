@@ -271,6 +271,7 @@ AR = {
     "2D characters": "شخصيات ثنائية الأبعاد",
     "Posters": "بوسترات",
     "Hi Omar, I'd like a reel for my business.": "السلام عليكم عمر، أريد ريلز لنشاطي.",
+    "See more of my motion work": "شاهد المزيد من أعمالي",
     "Ask for a reel": "اطلب ريلز",
     "More on ORAFDEV's Instagram": "المزيد على إنستغرام ORAFDEV",
     "Reels I made": "ريلزات من عملي",
