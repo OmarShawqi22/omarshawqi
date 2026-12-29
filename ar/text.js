@@ -75,7 +75,8 @@ window.AR_TEXT = {
  "Languages": "اللغات",
  "Community": "المجتمع",
  "Omar Shawqi": "عمر شوقي",
+ "a digital marketer": "مسوّق رقمي",
  "a web developer": "مطوّر ويب",
  "founder of ORAFDEV": "مؤسس ORAFDEV",
- "a CS student": "طالب علوم حاسوب"
+ "a CS student at AIU": "طالب حاسوب في AIU"
 };

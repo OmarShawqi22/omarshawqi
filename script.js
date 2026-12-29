@@ -52,7 +52,7 @@ document.querySelectorAll("[data-lang-link]").forEach(a => a.addEventListener("c
     const el = document.getElementById("typing-text");
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const phrases = ["Omar Shawqi", "a web developer", "founder of ORAFDEV", "a CS student"].map(tx);
+    const phrases = ["Omar Shawqi", "a digital marketer", "a web developer", "founder of ORAFDEV", "a CS student at AIU"].map(tx);
     let p = 0, n = phrases[0].length, deleting = true;
 
     function step() {

@@ -32,7 +32,7 @@ AR = {
         "عمر شوقي يبني مواقع وأنظمة ويب للشركات والمتاجر، بالعربية والإنجليزية. مؤسس ORAFDEV وطالب علوم حاسوب في ماليزيا.",
     "Available for work": "متاح للعمل",
     "Hi, I'm Omar Shawqi": "مرحبًا، أنا عمر شوقي", "Hi, I'm": "مرحبًا، أنا",
-    "a web developer": "مطوّر ويب", "founder of ORAFDEV": "مؤسس ORAFDEV", "a CS student": "طالب علوم حاسوب",
+    "a web developer": "مطوّر ويب", "founder of ORAFDEV": "مؤسس ORAFDEV", "a CS student at AIU": "طالب حاسوب في AIU", "a digital marketer": "مسوّق رقمي",
     "I build websites and web systems for businesses, in Arabic and English. I founded ORAFDEV, a web development studio, and I study Computer Science in Malaysia.":
         "أبني مواقع وأنظمة ويب للشركات والمتاجر، بالعربية والإنجليزية. أسست ORAFDEV، وهو استوديو لتطوير الويب، وأدرس علوم الحاسوب في ماليزيا.",
     "See my projects": "شاهد مشاريعي", "Hire me": "وظّفني",
@@ -263,6 +263,11 @@ AR = {
     # ---------- services, education, new certificates ----------
     "What I can make for you": "ماذا أقدّم لك",
     "Every service comes with work you can watch or open. Pick one and tell me what you have in mind.": "كل خدمة معها أعمال تشاهدها أو تفتحها بنفسك. اختر ما يناسبك واكتب لي فكرتك.",
+    "Motion": "الموشن", "Motion graphics": "موشن جرافيك",
+    "Ads and reels for shops and brands, from the script to the sound, in Arabic and English.": "إعلانات وريلزات للمتاجر والعلامات التجارية، من النص إلى الصوت، بالعربية والإنجليزية.",
+    "See all my motion work": "شاهد كل أعمال الموشن",
+    "Pick one and tell me what you have in mind.": "اختر ما يناسبك واكتب لي فكرتك.",
+    "I build websites and web systems for businesses, and I make their motion graphics ads, in Arabic and English.": "أبني مواقع وأنظمة ويب للشركات، وأصنع إعلاناتها بالموشن جرافيك، بالعربية والإنجليزية.",
     "Reels and motion graphics": "ريلزات وموشن جرافيك",
     "Short vertical videos for shops and brands: animated logos, product shots, moving type, effects, and voice-over in Arabic or English. I also design posters and post images in the same style.": "فيديوهات عمودية قصيرة للمتاجر والعلامات التجارية: شعار متحرك ولقطات للمنتج ونصوص متحركة ومؤثرات وتعليق صوتي بالعربية أو الإنجليزية. وأصمم معها بوسترات وصور منشورات بالأسلوب نفسه.",
     "Promo reels": "ريلزات إعلانية",
