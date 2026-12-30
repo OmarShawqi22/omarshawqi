@@ -129,7 +129,8 @@ def build(L):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300..900&family=Anybody:wdth,wght@50..150,400..900&display=swap">
-<link rel="preload" as="image" href="/motion/drum.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/motion/drum-small.webp" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" href="/motion/drum-wide.webp" media="(min-width: 861px)" fetchpriority="high">
 <link rel="stylesheet" href="/motion/motion.css?v={mark('motion.css')}">
 </head>
 <body data-a data-play="{_('تشغيل', 'Play')}" data-pause="{_('إيقاف', 'Pause')}" data-sound="{_('شغّل بالصوت', 'Play with sound')}">

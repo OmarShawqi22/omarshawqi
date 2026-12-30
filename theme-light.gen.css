@@ -488,7 +488,10 @@ html[data-theme="light"] .rl { box-shadow: 0 0 0 1px rgba(117, 136, 163, 0.126),
 html[data-theme="light"] .rl:hover, html[data-theme="light"] .rl:focus-visible { box-shadow: 0 0 0 2px var(--o-cyan), 0 34px 60px -24px rgba(33, 181, 247, 0.315); }
 html[data-theme="light"] .rl-box { border: 0; background: none; }
 html[data-theme="light"] .rl-box video { background: #f4f4f4; }
-html[data-theme="light"] .sv-shot { border-bottom: 1px solid var(--o-line); }
+html[data-theme="light"] .sv-list { border: 1px solid var(--o-line-2); box-shadow: var(--o-card-lift); background: var(--o-card); }
+html[data-theme="light"] .sv-list li { border: 0 solid var(--o-line); }
+html[data-theme="light"] .sv { color: inherit; }
+html[data-theme="light"] .sv:hover { background: rgba(15, 175, 247, 0.1); }
 html[data-theme="light"] .sv-icon { color: var(--o-cyan); }
 html[data-theme="light"] .sv h3 { color: #111722; }
 html[data-theme="light"] .sv p { color: var(--o-ink-2); }
