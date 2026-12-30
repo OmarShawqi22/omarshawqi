@@ -16,7 +16,7 @@ FILMS = [
  dict(id='topchef', name=('توب شيف','Top Chef'), c=('#a5140f','#fff1da','#ffc04a'), dur=42, place=('مطعم، صنعاء، اليمن', 'Restaurant, Sana’a, Yemen'),
   t=('اتبع الريحة.','Follow the smell.'),
   d=('خيط رائحة يلفّ صنعاء القديمة ويجمع الحارة على سفرة واحدة.', 'A ribbon of aroma winds through old Sana’a and brings the street to one table.'), at=[3.5,10.5,17.5,21.6,29.6,33]),
- dict(id='alttor', name=('الطور للهندسة والإنشاءات','Attoor'), c=('#232a36','#fbf3df','#e5ae2c'), dur=50, place=('هندسة وإنشاءات، مأرب، اليمن', 'Engineering and construction, Marib, Yemen'),
+ dict(id='alttor', src='/motion/films/alttor.mp4?v=3', name=('الطور للهندسة والإنشاءات','Attoor'), c=('#232a36','#fbf3df','#e5ae2c'), dur=50, place=('هندسة وإنشاءات، مأرب، اليمن', 'Engineering and construction, Marib, Yemen'),
   t=('خط ذهبي يصير مبنى.','One gold line becomes a building.'),
   d=('مبنى يرتفع دورًا فوق دور حتى يصير الشعار.', 'It rises floor by floor until it turns into the logo.'), at=[3,7.4,12.5,24,29,43.6]),
  dict(id='mehal', src='/media/mehal.mp4', name=('مِهال','Mehal'), c=('#f4ccd3','#4a0c1e','#8a1a38'), dur=39.5, place=('متجر تجميل، صنعاء، اليمن', 'Beauty store, Sana’a, Yemen'),
