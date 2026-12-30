@@ -494,7 +494,7 @@ html.bg3d-on .bg-animation::before, html.bg3d-on .bg-animation::after, html.bg3d
    ===================================================================== */
 .ab-profile-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 .ab-panel { padding: clamp(24px, 3vw, 34px); }
@@ -511,6 +511,15 @@ html.bg3d-on .bg-animation::before, html.bg3d-on .bg-animation::after, html.bg3d
 }
 .ab-panel--lead h3 { font-size: clamp(1.35rem, 2vw, 1.6rem); }
 
+.ab-panel--lead { grid-column: 1 / -1; }
+.ab-do { list-style: none; display: grid; gap: 18px 36px; }
+@media (min-width: 761px) {                 /* the two main jobs side by side, the other three under them */
+    .ab-do { grid-template-columns: repeat(6, 1fr); }
+    .ab-do li { grid-column: span 2; align-content: start; }
+    .ab-do li:nth-child(-n+2) { grid-column: span 3; }
+}
+.ab-do li { display: grid; gap: 2px; color: var(--o-ink-2); line-height: 1.65; }
+.ab-do strong { color: var(--o-ink); font-weight: 600; }
 .ab-values { list-style: none; display: grid; gap: 11px; }
 .ab-values li { display: flex; align-items: baseline; gap: 12px; color: var(--o-ink-2); }
 .ab-values i {

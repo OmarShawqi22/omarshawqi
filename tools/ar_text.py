@@ -85,8 +85,8 @@ AR = {
     "Portrait of Omar Shawqi": "صورة عمر شوقي",
     "CS student · AIU": "طالب علوم حاسوب", "Developer": "مطوّر",
     "I turn ideas into websites and ads that move.": "أحوّل الأفكار إلى مواقع وإعلانات تتحرّك.",
-    "I'm Omar Shawqi, founder of ORAFDEV and a Computer Science student in Malaysia. I build websites and web systems, make motion graphics ads, and work in digital marketing. My passion is taking an idea and turning it into something real that people open, watch, and use.":
-        "أنا عمر شوقي، مؤسس ORAFDEV وطالب علوم حاسوب في ماليزيا. أبني المواقع وأنظمة الويب، وأصنع إعلانات بالموشن جرافيك، وأعمل في التسويق الرقمي. شغفي أن آخذ الفكرة وأحوّلها إلى شيء حقيقي يفتحه الناس ويشاهدونه ويستخدمونه.",
+    "I'm Omar Shawqi, founder of ORAFDEV and a Computer Science student in Malaysia. I build websites and web systems, make motion graphics ads, and work with ARVIL Group on payments and client relations between Yemen and Egypt. I like taking an idea from its first line to something people really use.":
+        "أنا عمر شوقي، مؤسس ORAFDEV وطالب علوم حاسوب في ماليزيا. أبني المواقع وأنظمة الويب، وأصنع إعلانات الموشن جرافيك، وأعمل مع ARVIL Group في تنسيق المدفوعات ومتابعة العملاء بين اليمن ومصر. أحب أن آخذ الفكرة من أول سطر حتى تصبح شيئًا يستخدمه الناس فعلًا.",
     "Alor Setar, Kedah, Malaysia": "ألور ستار، قدح، ماليزيا",
     "Albukhary International University": "جامعة البخاري الدولية",
     "Arabic (native) · English (IELTS Academic)": "العربية (اللغة الأم) · الإنجليزية (IELTS Academic)",
@@ -94,8 +94,17 @@ AR = {
     "Open my CV": "افتح سيرتي الذاتية", "Experience": "الخبرات", "Volunteering": "التطوع",
     "Profile": "نبذة", "Who I am": "من أنا",
     "What I do": "ماذا أعمل",
-    "I build company websites, online stores, and web systems with ORAFDEV, and I make ads for shops and brands in Yemen, Malaysia, and Algeria. I also co-lead the marketing of AIU Shop, and I worked on AI model training as a contracted Data Trainer.":
-        "أبني مواقع الشركات والمتاجر الإلكترونية وأنظمة الويب مع ORAFDEV، وأصنع إعلانات لمتاجر وعلامات تجارية في اليمن وماليزيا والجزائر. وأشارك في قيادة تسويق AIU Shop، وعملت في تدريب نماذج الذكاء الاصطناعي بعقد مدرّب بيانات.",
+    "Motion ads": "إعلانات الموشن", "AI training": "تدريب الذكاء الاصطناعي",
+    "I coordinate payments and look after clients in Yemen and Egypt. I started in 2025 with student registrations.":
+        "أنسّق المدفوعات وأتابع العملاء في اليمن ومصر، وبدأت معهم في 2025 بتسجيل الطلاب.",
+    "My studio. I build company websites, online stores, and web systems.":
+        "الاستوديو الذي أسسته، وفيه أبني مواقع الشركات والمتاجر الإلكترونية وأنظمة الويب.",
+    "For shops and brands in Yemen, Malaysia, and Algeria.":
+        "لمتاجر وعلامات تجارية في اليمن وماليزيا والجزائر.",
+    "I co-lead the marketing.":
+        "أشارك في قيادة التسويق.",
+    "I worked on AI model training as a contracted Data Trainer.":
+        "عملت في تدريب نماذج الذكاء الاصطناعي بعقد مدرّب بيانات.",
     "What I care about": "ما يهمني",
     "Building useful technology": "بناء تقنية مفيدة", "Learning continuously": "التعلم المستمر",
     "Turning ideas into real projects": "تحويل الأفكار إلى مشاريع حقيقية", "Entrepreneurship and innovation": "ريادة الأعمال والابتكار",
