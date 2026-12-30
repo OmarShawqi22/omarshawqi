@@ -137,8 +137,8 @@ def build(L):
 <a class="skip" data-i href="#films">{_('انتقل إلى الأعمال', 'Skip to the films')}</a>
 <header class="hero" id="top">
   <nav data-a aria-label="{_('الصفحة', 'Page')}">
-    <a class="me" data-i href="#top">{_('عمر شوقي', 'Omar Shawqi')}</a>
-    <ul><li><a data-i href="#films">{_('الأعمال', 'Films')}</a></li><li class="wide-only"><a data-i href="#design">{_('التصاميم', 'Design')}</a></li><li class="wide-only"><a data-i href="#services">{_('الخدمات', 'Services')}</a></li><li><a data-i href="#contact">{_('تواصل', 'Contact')}</a></li><li><a class="lang" data-i data-a data-lang href="{_('/motion/en/', '/motion/')}" lang="{_('en', 'ar')}" hreflang="{_('en', 'ar')}">{_('English', 'عربي')}</a></li></ul>
+    <a class="home" data-a href="{_('/ar/', '/')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.500 7.200M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg><span data-i>{_('موقع عمر شوقي', 'Omar Shawqi’s site')}</span></a>
+    <ul><li class="roomy"><a data-i href="#films">{_('الأعمال', 'Films')}</a></li><li class="wide-only"><a data-i href="#design">{_('التصاميم', 'Design')}</a></li><li class="wide-only"><a data-i href="#services">{_('الخدمات', 'Services')}</a></li><li><a data-i href="#contact">{_('تواصل', 'Contact')}</a></li><li><a class="lang" data-i data-a data-lang href="{_('/motion/en/', '/motion/')}" lang="{_('en', 'ar')}" hreflang="{_('en', 'ar')}">{_('English', 'عربي')}</a></li></ul>
   </nav>
   <h1 data-i data-a aria-label="{_('أجعل علامتك تتحرّك', 'I make brands move')}">{head}</h1>
   <div class="drum">
@@ -201,8 +201,9 @@ def build(L):
   <h2 data-i>{_('عندك منتج يستحق أن يتحرّك؟', 'Got something that should move?')}</h2>
   <p data-i>{_('أرسل لي المنتج، وأرد عليك بفكرة.', 'Send me the product, and I’ll reply with an idea.')}</p>
   <div class="ways"><a class="cta" data-i data-a href="{wa}" target="_blank" rel="noopener">{_('راسلني على واتساب', 'Message me on WhatsApp')}</a><a class="cta line" data-i href="mailto:7omarshawqi7@gmail.com?subject=Motion%20design%20project">{_('أرسل بريدًا', 'Email me')}</a><a class="cta line" data-i href="https://www.linkedin.com/in/omarshawqi/" target="_blank" rel="noopener">{_('لينكدإن', 'LinkedIn')}</a></div>
-  <div class="small"><p>{_('', '')}<a class="lang" data-i data-a data-lang href="{_('/motion/en/', '/motion/')}" lang="{_('en', 'ar')}" hreflang="{_('en', 'ar')}">{_('View in English', 'اعرضها بالعربية')}</a></p><p><a data-i data-a href="{_('/ar/', '/')}">{_('موقعي omarshawqi.dev', 'My site, omarshawqi.dev')}</a></p></div>
+  <div class="small"><p>{_('', '')}<a class="lang" data-i data-a data-lang href="{_('/motion/en/', '/motion/')}" lang="{_('en', 'ar')}" hreflang="{_('en', 'ar')}">{_('View in English', 'اعرضها بالعربية')}</a></p><p><a class="home" data-a href="{_('/ar/', '/')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.500 7.200M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg><span data-i>{_('ارجع إلى موقعي الرئيسي', 'Back to my main site')}</span></a></p></div>
 </footer>
+<a class="home float" data-a href="{_('/ar/', '/')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.500 7.200M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg><span data-i>{_('موقعي الرئيسي', 'My main site')}</span></a>
 <dialog class="zoom" data-a aria-label="{_('التصميم مكبّرًا', 'Enlarged design')}"><button type="button" class="shut" data-i>{_('إغلاق', 'Close')}</button><img alt=""></dialog>
 <script src="/motion/motion.js?v={mark('motion.js')}" defer></script>
 </body>

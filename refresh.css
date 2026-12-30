@@ -1974,9 +1974,27 @@ a.logo { text-decoration: none; white-space: nowrap; }
 }
 .no-gl .hm-picks { display: none; }
 @media (min-width: 721px) and (max-width: 960px) { .hm-stage { margin-top: 44px; } }
-@media (min-width: 961px) and (max-width: 1240px) {
-    .hm-stage { margin-bottom: 70px; }
-    .hm-dock { bottom: -84px; }
+/* computers: the whole opening fits one screen. The menu, the words and the 3D scene all follow the height of the window,
+   so on a short or zoomed screen the ring stays under the menu and every button stays in view. */
+@media (min-width: 961px) and (max-height: 860px) {
+    :root { --nav-h: 74px; }
+    nav { padding-block: 12px; min-height: var(--nav-h); }
+    nav .logo { font-size: 31px; line-height: 1.2; }
+    nav ul li a { font-size: 18px; }
+}
+@media (min-width: 961px) {
+    .hm-hero { --gap-y: clamp(14px, 3.4svh, 40px); --scene: calc((100svh - var(--nav-h) - 2 * var(--gap-y) - 20px) * 0.927); padding-block: calc(var(--nav-h) + var(--gap-y)) var(--gap-y); }
+    .hm-hero .available-badge { margin-bottom: clamp(12px, 2.7svh, 24px); }
+    .hm-title { font-size: clamp(2.2rem, min(4.7vw, 9.4svh), 4.3rem); }
+    .hm-lede { margin: clamp(12px, 2.7svh, 24px) 0 clamp(18px, 3.8svh, 34px); }
+    .hm-social { margin-top: clamp(16px, 3.8svh, 34px); }
+    /* the ring rises a tenth of the scene above its box, so the box starts that much lower */
+    .hm-stage { width: min(100%, var(--scene)); justify-self: center; margin: min(9.8%, var(--scene) * 0.098) 0 20px; }
+    .hm-dock { inset: 93% -16% auto; flex-wrap: nowrap; }
+}
+@media (min-width: 961px) and (max-width: 1080px) {
+    .hm-cta { flex-wrap: nowrap; gap: 8px; }
+    .hm-cta .o-btn, .hm-cta .hire-me-btn { padding: 0 14px !important; font-size: 0.95rem !important; white-space: nowrap; }
 }
 @media (max-width: 960px) {
     .hm-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: calc(var(--nav-h) + 32px); }

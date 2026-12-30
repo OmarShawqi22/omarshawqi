@@ -29,7 +29,15 @@ h3 { font-size: var(--mid); font-stretch: 100%; }
 .hero nav ul { display: flex; gap: clamp(14px, 2.4vw, 36px); }
 .hero nav a { text-decoration: none; display: inline-block; padding: 10px 0; }
 .hero nav li a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-.me { font-weight: 700; }
+/* the way back to the main site: in the menu, at the end, and floating beside the films */
+.home, .hero nav .home { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--plum); color: #fff; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+[dir="rtl"] .home, [dir="rtl"] .hero nav .home { padding: 0 16px 0 20px; }
+.home svg { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.home:hover, .hero nav .home:hover { background: var(--tang); color: var(--plum); }
+footer .small .home { display: inline-flex; padding: 0 20px; background: #fff; color: var(--plum); font-weight: 700; }
+footer .small .home:hover { background: var(--tang); }
+.float { position: fixed; z-index: 20; inset-inline-end: clamp(12px, 2vw, 28px); bottom: calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-bottom, 0px)); box-shadow: 0 0 0 2px #fff, 0 10px 28px rgb(15 6 38 / .35); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .3s, transform .3s, visibility .3s, background .2s, color .2s; }
+.float.on { opacity: 1; visibility: visible; transform: none; }
 h1 { padding: 0 var(--pad); font-size: clamp(3rem, min(11.1vw, 17.5svh), 13.4rem); line-height: .87; letter-spacing: -.03em; font-weight: 900; }
 h1 > span { display: flex; white-space: pre; }
 h1 > span:last-child { justify-content: flex-end; }
@@ -229,5 +237,8 @@ footer .small { margin-top: var(--sec); font-size: 1rem; }
   .intro .acts { flex: none; flex-wrap: nowrap; width: auto; max-width: none; gap: 8px; }
   .intro .cta { padding: 9px 15px; font-size: .88rem; }
 }
+/* on a phone the floating one is a round house */
+@media (max-width: 860px) { .float.home { width: 52px; height: 52px; padding: 0; justify-content: center; } .float.home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 480px) { .roomy { display: none; } .hero nav .home, [dir="rtl"] .hero nav .home { min-height: 44px; padding: 0 14px 0 12px; gap: 7px; font-size: .9rem; } [dir="rtl"] .hero nav .home { padding: 0 12px 0 14px; } .hero nav { gap: 10px; } .hero nav .lang { padding: 7px 13px; } }
 @media (max-width: 420px) { .hero nav ul { gap: 12px; font-size: .88rem; } .acts { gap: 8px; } .acts .cta { padding-inline: 12px; font-size: .95rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }

@@ -225,6 +225,14 @@
     addEventListener("popstate", () => players.some(p => p.shut()));
     addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("still")) history.back(); });
 
+    /* ---------- the way back floats in once the opening is gone, and leaves when the last section brings its own ---------- */
+    // on small screens it steps aside while the reader scrolls down and returns on the way up, so it never sits on a client's name
+    const float = $(".float"), ends = new Set([$(".hero")]); let down = false, y1 = scrollY;
+    const show = () => float.classList.toggle("on", !ends.size && !(down && innerWidth <= 860));
+    addEventListener("scroll", () => { if (Math.abs(scrollY - y1) > 8) { down = scrollY > y1; y1 = scrollY; show(); } }, { passive: true });
+    const edge = new IntersectionObserver(L => { L.forEach(e => ends[e.isIntersecting ? "add" : "delete"](e.target)); show(); });
+    edge.observe($(".hero")); edge.observe($("footer"));
+
     /* ---------- the other language, in place: no reload, the reader stays on the same spot and the film keeps playing ---------- */
     const NAMES = ["aria-label", "alt", "href", "lang", "hreflang", "dir", "data-name", "data-play", "data-pause", "data-sound"], pages = {};
     const page = u => pages[u] ||= fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => new DOMParser().parseFromString(t, "text/html")).catch(e => { delete pages[u]; throw e; });
