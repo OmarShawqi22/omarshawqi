@@ -1,11 +1,11 @@
-/* The spinning drum, the breathing headline, the film players and the small extras of /motion/. No library. */
+/* Framain Motion: the opening logo, the ring of films, the breathing headline, the players and the timeline. No library. */
 (() => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const light = !!(navigator.connection && navigator.connection.saveData);
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const root = document.documentElement;
-    const FILMS = ["lavish", "rowad", "topchef", "alttor", "mehal", "binbajash", "honey", "himma", "abubakr", "orafdev-motion"];
+    const FILMS = ["corewell", "khutwa", "hamami", "lavish", "rowad", "topchef", "alttor", "mehal", "binbajash", "honey", "himma", "abubakr"];
     const M = FILMS.length, REEL = innerWidth > 860 ? "/motion/drum-wide" : "/motion/drum-small"; // same films, a lighter file for small screens
 
     /* ---------- headline ----------
@@ -39,7 +39,7 @@
                 const x = (i + .5) / n, wave = Math.sin(x * 5.2 - t * 1.15 + r * 1.9), pull = near * Math.exp(-Math.pow((x - px) / .17, 2)) * 2.4;
                 w[i] = Math.exp((wave + pull) * .55); sum += w[i];
             }
-            for (let i = 0; i < n; i++) L[i].style.fontVariationSettings = `"wdth" ${clamp(96 * w[i] * n / sum, 52, 150).toFixed(1)}, "wght" 900`;
+            for (let i = 0; i < n; i++) L[i].style.fontVariationSettings = `"HEXP" ${clamp(34 * w[i] * n / sum - 4, 0, 100).toFixed(1)}, "wght" 700`;
         }
     };
 
@@ -67,13 +67,13 @@
         vec3 film(vec2 q){ q = clamp(q, vec2(.004), vec2(.996)); return texture(T, (vec2(mod(id, ${M / 2}.), floor(id / ${M / 2}.)) + q) / vec2(${M / 2}., 2.)).rgb; }
         void main(){
             float far = clamp((length(V.xz) - cam.z + G.x) / (2. * G.x), 0., 1.); // 0 = the front film, 1 = the far side
-            if (id < 0.) { float s = (uv.y - .5) * 2.6; o = vec4(.11, .06, .24, 1.) * exp(-s * s) * mix(.34, .1, far) * up; return; }
+            if (id < 0.) { float s = (uv.y - .5) * 2.6; o = vec4(.10, .07, .04, 1.) * exp(-s * s) * mix(.34, .1, far) * up; return; }
             vec2 q = uv; if (face < 0.) q.x = 1. - q.x; /* the far side shows its films the right way round */ vec3 c = vec3(0.);
             for (int i = -2; i <= 2; i++) c += film(q + vec2(float(i) * speed, 0.)); c /= 5.;
             vec2 d = abs(q - .5) * vec2(.5625, 1.) - vec2(.28125, .5) + .045; float e = length(max(d, 0.)) + min(max(d.x, d.y), 0.) - .045;
             float aa = fwidth(e) + .0006, m = 1. - smoothstep(-aa, 0., e);
             vec3 r = reflect(-normalize(V), normalize(N)); float g = exp(-pow((r.x * .8 + r.y * .6 - .34) / .1, 2.));
-            c += vec3(1.) * g * .13 + vec3(1., .95, 1.) * smoothstep(-.016, -.004, e) * .32;
+            c += vec3(1.) * g * .13 + vec3(1., .97, .92) * smoothstep(-.016, -.004, e) * .32;
             c *= mix(.72, 1.04, smoothstep(.1, .95, abs(face)));
             c = mix(c, fog, smoothstep(.12, 1., far) * .42); // depth: films sink softly into the page colour as they go round
             float a = m * up; o = vec4(c * a, a);
@@ -99,7 +99,7 @@
         };
         gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, x] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, x);
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
-        gl.uniform3f(U.fog, ...getComputedStyle(root).getPropertyValue("--lilac").match(/\w\w/g).map(x => parseInt(x, 16) / 255));
+        gl.uniform3f(U.fog, ...getComputedStyle(root).getPropertyValue("--ground").match(/\w\w/g).map(x => parseInt(x, 16) / 255));
 
         let w = 0, h = 0, foc = 0, shift = 0, dist = 2.6, cy = .8, my = 0, ty = 0, rot = 0, vel = 0, up = 0, ready = false, mouse = null, seen = true, drag = null, last = 0, dead = false;
         const size = () => {
@@ -237,7 +237,7 @@
     const NAMES = ["aria-label", "alt", "href", "lang", "hreflang", "dir", "data-name", "data-play", "data-pause", "data-sound"], pages = {};
     const page = u => pages[u] ||= fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => new DOMParser().parseFromString(t, "text/html")).catch(e => { delete pages[u]; throw e; });
     const swap = doc => {
-        const y = innerHeight * .4, at = scrollY < 60 ? null : $$("header.hero, .index, .film, .concept, .piece, .services, .steps, footer").find(s => { const b = s.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
+        const y = innerHeight * .4, at = scrollY < 60 ? null : $$("header.hero, .index, .film, .concept, .services, .steps, footer").find(s => { const b = s.getBoundingClientRect(); return b.top <= y && b.bottom > y; });
         const b0 = at?.getBoundingClientRect(), part = at && (y - b0.top) / b0.height;
         const A = $$("[data-i]"), B = $$("[data-i]", doc); A.forEach((n, i) => { if (n.innerHTML !== B[i].innerHTML) n.innerHTML = B[i].innerHTML; });
         const C = $$("[data-a]"), D = $$("[data-a]", doc); C.forEach((n, i) => { for (const k of NAMES) if (D[i].hasAttribute(k)) n.setAttribute(k, D[i].getAttribute(k)); });
@@ -251,7 +251,7 @@
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); if (busy) return; busy = true; const u = a.getAttribute("href");
         try {
             const doc = await page(u), en = doc.documentElement.lang === "en";
-            await Promise.race([Promise.all([document.fonts.load(en ? '900 40px "Anybody"' : '900 40px "Alexandria"', en ? "brands" : "علامتك"), document.fonts.load('400 16px "Alexandria"', en ? "brands" : "علامتك")]), new Promise(r => setTimeout(r, 1200))]);
+            await Promise.race([Promise.all([document.fonts.load('700 40px "Readex Pro"', "brands علامتك")]), new Promise(r => setTimeout(r, 1200))]);
             if (document.startViewTransition && !reduce) await document.startViewTransition(() => swap(doc)).finished; else swap(doc);
             history.replaceState(null, "", u);
         } catch { location.href = u; }
@@ -259,8 +259,31 @@
     };
     for (const a of $$("[data-lang]")) { a.addEventListener("click", e => turn(e, a)); for (const n of ["pointerenter", "touchstart", "focus"]) a.addEventListener(n, () => page(a.getAttribute("href")).catch(() => { }), { passive: true }); }
 
-    /* ---------- enlarge a poster ---------- */
-    const zoom = $(".zoom"), zi = $("img", zoom);
-    $$(".sheet").forEach(b => b.addEventListener("click", () => { zi.src = b.dataset.full; zi.alt = $("img", b).alt; zoom.showModal(); }));
-    zoom.addEventListener("click", () => zoom.close());
+    /* ---------- opening: once the logo is built it flies to its place in the menu ---------- */
+    if (root.classList.contains("opening") && performance.now() < 3300) {
+        const op = $(".opener"); op.style.animation = "none"; const lg = $(".lg", op), home = $(".brand .lg"); let gone = false;
+        const leave = () => {
+            if (gone) return; gone = true; try { sessionStorage.framain = 1; } catch { }
+            const a = lg.getBoundingClientRect(), b = home.getBoundingClientRect(), ease = "cubic-bezier(.7, 0, .15, 1)";
+            lg.animate([{ transform: "none" }, { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px, ${b.top + b.height / 2 - a.top - a.height / 2}px) scale(${b.width / a.width})` }], { duration: 620, easing: ease, fill: "forwards" });
+            op.style.pointerEvents = "none"; op.animate([{ backgroundColor: "#f6f1e9" }, { backgroundColor: "#f6f1e900" }], { duration: 420, delay: 160, fill: "both" });
+            for (const [i, e] of [h1, $(".drum"), $(".intro")].entries()) e.animate([{ opacity: 0, transform: "translateY(34px)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: 180 + i * 90, easing: "cubic-bezier(.2, .9, .2, 1)", fill: "backwards" });
+            setTimeout(() => { root.classList.remove("opening"); op.remove(); }, 640);
+        };
+        setTimeout(leave, Math.max(300, 1750 - performance.now()));
+        for (const n of ["click", "wheel", "touchstart", "keydown"]) addEventListener(n, leave, { once: true, passive: true });
+    } else { root.classList.remove("opening"); $(".opener").remove(); }
+
+    /* ---------- the timeline: the keyframe on the top edge, the five steps, the frame round the film in view, the mark at the end ---------- */
+    const line = $(".line"), ol = $(".steps ol"), li = $$("li", ol); let due = false;
+    const run = () => {
+        due = false; const top = scrollY, max = root.scrollHeight - innerHeight; line.style.setProperty("--at", clamp(top / max).toFixed(4));
+        const b = ol.getBoundingClientRect(); if (b.top > innerHeight || b.bottom < 0) return;
+        const tall = innerWidth <= 860, p = reduce ? 1 : clamp((innerHeight * (tall ? .72 : .82) - b.top) / (tall ? b.height : innerHeight * .5)); ol.style.setProperty("--p", p.toFixed(4));
+        li.forEach((n, i) => { const at = tall ? (n.getBoundingClientRect().top - b.top) / b.height : i / li.length; n.classList.toggle("on", p > at + .004); });
+    };
+    const ask = () => { if (!due) { due = true; requestAnimationFrame(run); } };
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); run();
+    const live = new IntersectionObserver(L => L.forEach(e => e.target.classList.toggle("live", e.isIntersecting)), { rootMargin: "-25% 0px -25% 0px" }); $$(".film").forEach(f => live.observe(f));
+    const end = $("footer .mk"); new IntersectionObserver(([e]) => end.classList.toggle("on", e.isIntersecting), { threshold: .5 }).observe(end);
 })();
